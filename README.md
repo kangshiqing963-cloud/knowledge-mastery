@@ -109,6 +109,7 @@ python3 -B skills/knowledge-mastery/scripts/build.py dist/ai-revised.md
 ### 测试与贡献
 
 - 运行 `python3 -B verify.py` 检查编译、公式、资料标记、输出保护、章节拆分、图片与示例还原。
+- 要在自己的仓库启用 GitHub Actions，可将[测试工作流模板](docs/verify.yml)复制到 `.github/workflows/verify.yml`。启用后，每次推送和提交拉取请求都会在 Python 3.9 和 3.13 下执行离线测试。
 - 可选浏览器测试需要 Node.js、Chrome 和 `playwright-core`。在本地开发副本运行 `npm install --no-save --ignore-scripts --package-lock=false playwright-core@1.55.0`，再运行 `node tests/browser.cjs`。可用 `CHROME_BIN` 指定 Chrome 路径。
 - 修改阅读器、编译器或示例稿后，重新生成四份示例 HTML，并运行测试。欢迎提交能复现的问题、明确的资料勘误和带测试的改进。请剔除私有资料、个人阅读记录和本机路径。
 
