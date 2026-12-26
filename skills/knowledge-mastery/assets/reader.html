@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- Knowledge Mastery reader software only. Manuscript rights are separate.
+@@NOTICE@@
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Knowledge Mastery</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="shell">
+<button id="shade" aria-label="收起目录" hidden></button>
+<aside id="side" aria-label="手册目录">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 5l11 4v19L3 24zM17 9l12-5v19l-12 5z" fill="currentColor"/><path d="M7 3l9 3 8-4M21 12l5-2m-5 7 5-2" stroke="currentColor" stroke-width="1.5"/><path d="M21 12l5-2m-5 7 5-2" stroke="var(--rail)" stroke-width="1.5"/></svg>Knowledge Mastery<button data-do="sidebar" class="mobile icon" title="收起目录" aria-label="收起目录" data-icon="close"></button></div>
+  <button class="searchbtn" data-do="search"><span data-icon="search"></span>搜索手册<kbd>⌘ K</kbd></button>
+  <nav id="links" aria-label="书内导航"></nav>
+  <div class="outline-caption">全书目录<button data-do="fold">全部收起</button></div>
+  <div id="outline"></div>
+  <div class="local"><div class="between"><span>阅读进度</span><span id="progress"></span></div><div class="track"><div></div></div><div class="between"><small id="saveHint">记录仅保存在本浏览器</small><button data-do="notes" class="link">导出</button></div></div>
+  <div id="resizer" role="separator" tabindex="0" aria-label="目录宽度" aria-orientation="vertical" aria-valuemin="232" aria-valuemax="392" aria-valuenow="270"></div>
+</aside>
+<div class="main">
+  <header id="toolbar">
+    <button class="icon" id="sidebutton" data-do="sidebar" aria-label="切换目录" title="切换目录" data-icon="panel"></button>
+    <a href="#overview" class="crumb" id="crumb"></a>
+    <div id="modes" role="group" aria-label="阅读深度">
+      <button data-mode="overview">全貌速览</button><button data-mode="read">系统阅读</button><button data-mode="deep">深度探索</button>
+    </div>
+    <div class="tools">
+      <button data-do="search" class="mobile icon" aria-label="搜索" title="搜索" data-icon="search"></button>
+      <button class="icon desk" data-do="theme" title="切换明暗" aria-label="切换明暗" id="theme"></button>
+      <button class="icon" data-do="more" aria-label="阅读设置和导出" aria-expanded="false" title="阅读设置和导出" data-icon="more"></button>
+    </div>
+    <div id="more" hidden>
+      <div class="between adjust">正文字号 <button data-do="less">A−</button><b id="fontVal"></b><button data-do="larger">A+</button></div>
+      <button data-do="theme"><span data-icon="moon"></span>切换明暗</button>
+      <button data-do="md"><span data-icon="down"></span>下载 Markdown 源稿</button>
+      <button data-do="notes"><span data-icon="notebook"></span>导出个人阅读记录</button>
+      <button data-do="print"><span data-icon="print"></span>打印全书 / 保存 PDF</button>
+    </div>
+    <div id="position"></div>
+  </header>
+  <div id="pagegrid"><main id="content" tabindex="-1"><noscript>阅读器需要 JavaScript。也可以用文本编辑器阅读配套的 Markdown 文档。</noscript></main><nav id="right" aria-label="页内导航"></nav></div>
+</div>
+</div>
+<template id="art">@@COVER@@</template>
+<dialog id="dialog"><div id="dialogbar" class="between"><strong id="dialogtitle"></strong><button class="icon" id="dismiss" aria-label="关闭" data-icon="close"></button></div><div id="dialogbody"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="printed"></div>
+<script type="application/json" id="handbook">@@BOOK@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

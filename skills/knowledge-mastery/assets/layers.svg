@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 246" aria-hidden="true">
+ <defs>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V5" stroke="currentColor" stroke-width="1"/></pattern>
+ <g id="sheet" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M37 70 170 7l139 54-130 67z" fill="var(--paper)"/><path d="M37 70v6l142 59 130-68v-6l-130 67z" fill="currentColor"/><path d="m56 70 114-54 118 46-110 56z" fill="url(#hatch)"/></g></defs>
+ <circle cx="183" cy="122" r="113" fill="none" stroke="currentColor" stroke-dasharray="3 5"/>
+ <use href="#sheet" y="97"/><use href="#sheet" y="63"/><use href="#sheet" y="29"/>
+ <path d="M109 101V61l59-30 62 25v42l-60 30z" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <path d="m109 61 61 25 60-30-62-25z" fill="var(--glint)"/><path d="M170 86v42l60-30V56z" fill="currentColor"/>
+ <path d="M69 48h16m-8-8v16m199 133h16m-8-8v16" stroke="currentColor" stroke-width="2"/>
+</svg>

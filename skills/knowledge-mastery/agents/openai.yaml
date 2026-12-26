@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Mastery · 万物知识全书"
+  short_description: "深度研究一个领域或生活决策，编写可查证、可离线阅读和持续更新的中文图文全书"
+  default_prompt: "用 $knowledge-mastery 把我给的主题做成一部专业版图文全书，提供 HTML 和可编辑 Markdown。"

@@ -1,0 +1,3570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- Knowledge Mastery reader software only. Manuscript rights are separate.
+MIT License
+
+Copyright (c) 2026 Knowledge Mastery contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Knowledge Mastery</title>
+<style>/* The reading measure, unlike the cover, stays narrow on large screens. */
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #fff;
+  --rail: #f6f7f6;
+  --paper: #fff;
+  --ink: #172729;
+  --text: #283638;
+  --mut: #5f7072;
+  --soft: #e2e7e5;
+  --accent: #11675d;
+  --cover: #e8f3ef;
+  --shade: #c1ded5;
+  --glint: #e8aa52;
+  --rust: #8b501b;
+  --warm: #fff6e9;
+  --fs: 17px;
+  --bar: 66px;
+  --sw: 266px;
+  --serif: "Iowan Old Style", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --mono: "SFMono-Regular", Consolas, monospace;
+}
+body[data-art="city"] {
+  --accent: #804b27;
+  --cover: #f7efe2;
+  --shade: #dfc6a7;
+  --glint: #d58855;
+  --rail: #f8f7f4;
+}
+body[data-art="orbit"] {
+  --accent: #384c93;
+  --cover: #ecf0fa;
+  --shade: #b9c9e8;
+  --glint: #d89552;
+}
+body[data-dark] {
+  color-scheme: dark;
+  --bg: #161e21;
+  --rail: #12191b;
+  --paper: #1e292d;
+  --ink: #f1f4f2;
+  --text: #d7e1de;
+  --mut: #a6b7b8;
+  --soft: #344348;
+  --accent: #8fd6c6;
+  --cover: #213836;
+  --shade: #3b5f59;
+  --glint: #d59f61;
+  --rust: #f8be85;
+  --warm: #3b3024;
+}
+body[data-art="city"][data-dark] {
+  --accent: #e9bb88;
+  --cover: #382f25;
+  --shade: #614c32;
+}
+html {
+  scroll-padding-top: calc(var(--bar) + 22px);
+}
+body {
+  margin: 0;
+  font:
+    16px/1.65 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  line-height: 1.45;
+  text-align: left;
+  padding: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:hover,
+.link:hover,
+a:hover {
+  color: var(--accent);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+pre {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.42;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+[hidden],
+.mobile,
+#printed {
+  display: none !important;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--glint);
+  outline-offset: 2px;
+}
+.skip {
+  position: fixed;
+  top: -99px;
+}
+.skip:focus {
+  top: 8px;
+  left: 20px;
+  z-index: 100;
+  padding: 10px;
+  background: var(--bg);
+}
+.between,
+.brand,
+.searchbtn,
+.row,
+#toolbar,
+.tools,
+.pill,
+.navrow,
+.ico,
+.chapterNav,
+.chapTitle,
+.meta,
+.check,
+.heroStats,
+.bookline,
+.hub,
+.seg,
+.link,
+.entry,
+.switch,
+.markbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.between,
+.chapterNav,
+.markbar {
+  justify-content: space-between;
+}
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--mut);
+  flex-shrink: 0;
+}
+.icon:hover,
+.icon[aria-pressed="true"],
+.icon[aria-expanded="true"] {
+  color: var(--accent);
+  background: var(--cover);
+}
+#side {
+  position: fixed;
+  left: 0;
+  inset-block: 0;
+  width: var(--sw);
+  background: var(--rail);
+  border-right: 1px solid var(--soft);
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px 13px;
+  z-index: 9;
+}
+.brand {
+  font: 600 21px/1.15 var(--serif);
+  padding: 0 6px;
+  height: var(--bar);
+  flex-shrink: 0;
+  letter-spacing: -0.55px;
+  white-space: nowrap;
+}
+.brand svg {
+  color: var(--accent);
+}
+.brand button {
+  margin-left: auto;
+}
+.searchbtn {
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: var(--paper);
+  border: 1px solid var(--soft);
+  font-size: 14px;
+  color: var(--mut);
+  margin: 10px 2px 14px;
+}
+.searchbtn:hover {
+  border-color: var(--accent);
+}
+kbd {
+  font: 12px/1.25 system-ui;
+  margin-left: auto;
+  background: var(--rail);
+  border: 1px solid var(--soft);
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+#links {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--soft);
+}
+.navrow {
+  font-size: 14px;
+  min-height: 37px;
+  padding: 7px 11px;
+  color: var(--text);
+  border-radius: 8px;
+  margin: 1px 0;
+  line-height: 1.5;
+}
+.navrow span:last-child.num {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--mut);
+}
+.navrow:hover {
+  background: var(--bg);
+}
+.navrow.active {
+  font-weight: 600;
+  background: var(--cover);
+  color: var(--accent);
+}
+#outline {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: 3px;
+  padding-bottom: 15px;
+}
+#outline summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  list-style: none;
+  padding: 17px 10px 6px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+#outline details[open] summary svg {
+  transform: rotate(90deg);
+}
+.index {
+  font: 12px/1.5 var(--mono);
+  color: var(--mut);
+  flex: 0 0 auto;
+}
+.active .index {
+  color: var(--accent);
+}
+#outline .navrow svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.subtoc {
+  border-left: 1px solid var(--shade);
+  margin: 6px 8px 6px 18px;
+  display: grid;
+  padding-left: 10px;
+  gap: 4px;
+}
+.subtoc a {
+  font-size: 13px;
+  color: var(--mut);
+  padding: 3px 5px;
+}
+.subtoc a:hover {
+  color: var(--accent);
+}
+.local {
+  border-top: 1px solid var(--soft);
+  padding: 14px 8px 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.track {
+  border-radius: 8px;
+  height: 4px;
+  background: var(--soft);
+  overflow: hidden;
+  margin: 9px 0;
+}
+.track div {
+  background: var(--accent);
+  height: 100%;
+}
+.local small {
+  font-size: 11px;
+}
+.local button {
+  font-size: 12px;
+}
+.main {
+  margin-left: var(--sw);
+}
+#toolbar {
+  height: var(--bar);
+  padding: 0 clamp(18px, 3vw, 52px);
+  border-bottom: 1px solid var(--soft);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+#position {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.crumb {
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: auto;
+}
+#modes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--rail);
+  border: 1px solid var(--soft);
+  border-radius: 11px;
+  padding: 3px;
+}
+#modes button,
+.seg button {
+  color: var(--mut);
+  font-weight: 550;
+  font-size: 14px;
+  padding: 6px 15px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+#modes button[aria-pressed="true"],
+.seg button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #16252124;
+}
+.tools {
+  gap: 5px;
+  margin-left: 8px;
+}
+.tools span {
+  display: inline-flex;
+}
+.tools .icon {
+  color: var(--text);
+}
+#more {
+  position: absolute;
+  right: 3%;
+  top: calc(100% - 6px);
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 12px 60px #0d352020;
+  border: 1px solid var(--soft);
+  min-width: 240px;
+  font-size: 14px;
+}
+#more > button,
+.adjust {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+#more button:hover {
+  background: var(--cover);
+}
+.adjust button {
+  border: 1px solid var(--soft);
+  min-width: 33px;
+  border-radius: 6px;
+  text-align: center;
+  padding: 2px 3px;
+}
+.adjust b {
+  font: 14px var(--mono);
+}
+#content {
+  width: min(1110px, 91%);
+  margin: 0 auto;
+  padding: 30px 0 50px;
+  outline: 0;
+  overflow-wrap: anywhere;
+}
+.hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.52fr) minmax(242px, 1fr);
+  align-items: center;
+  padding: clamp(25px, 2.6vw, 44px) clamp(25px, 3.1vw, 50px);
+  background: var(--cover);
+  border-radius: 20px;
+  gap: 15px;
+  overflow: hidden;
+}
+.hero svg.art {
+  width: 100%;
+  max-height: 264px;
+  color: var(--accent);
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 650;
+}
+.hero h1 {
+  font-size: clamp(34px, 3.4vw, 54px);
+  letter-spacing: -0.035em;
+  margin: 10px 0 12px;
+  line-height: 1.25;
+}
+.hero p {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.78;
+  max-width: 32em;
+}
+.heroStats {
+  font-size: 13px;
+  gap: 13px;
+  color: var(--text);
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+.heroStats b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.heroStats i {
+  height: 12px;
+  width: 1px;
+  background: var(--accent);
+  opacity: 0.3;
+}
+.pill {
+  display: inline-flex;
+  gap: 10px;
+  justify-content: center;
+  border-radius: 100px;
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--accent);
+  color: var(--bg);
+}
+.pill:hover {
+  color: var(--bg);
+  filter: brightness(1.1);
+}
+.link {
+  font-weight: 550;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--accent);
+  display: inline-flex;
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.row .link {
+  padding: 4px 0;
+}
+.sectionHead {
+  padding: 29px 0 12px;
+  border-bottom: 1px solid var(--soft);
+  flex-wrap: wrap;
+}
+.sectionHead h2 {
+  font-size: 23px;
+}
+.small,
+.sectionHead small,
+.notehint {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.scope {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--mut);
+  padding: 14px 1px 0;
+}
+.groupTitle {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 21px 0 0;
+}
+.groupTitle:before {
+  content: "";
+  height: 13px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.entry {
+  align-items: flex-start;
+  gap: 18px;
+  border-bottom: 1px solid var(--soft);
+  padding: 19px 0 21px;
+}
+.chapNo {
+  font: 400 28px/1.16 var(--serif);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  letter-spacing: -0.02em;
+}
+.entry > div {
+  flex: 1;
+  min-width: 0;
+}
+.chapTitle {
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 16px;
+}
+.chapTitle h3 {
+  font-size: 20px;
+  font-weight: 620;
+}
+.chapTitle .small {
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  white-space: nowrap;
+}
+.entry p {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.85;
+  max-width: 58em;
+}
+.chaplinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin: 11px 0 0;
+}
+.chaplinks a {
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.32;
+  padding: 0 13px;
+  border-left: 1px solid var(--soft);
+}
+.chaplinks a:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.chaplinks a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+footer {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--soft);
+  color: var(--mut);
+  font-size: 12px;
+  line-height: 1.85;
+}
+.article,
+.catalog {
+  max-width: 805px;
+  margin: 0 auto;
+}
+.article {
+  font-size: var(--fs);
+  line-height: 1.88;
+  color: var(--text);
+  padding-top: 3px;
+}
+.article h1,
+.catalog h1 {
+  font-size: clamp(29px, 3vw, 39px);
+  letter-spacing: -0.01em;
+  margin: 15px 0;
+  color: var(--ink);
+}
+.meta {
+  font-size: 13px;
+  color: var(--mut);
+  gap: 17px;
+  flex-wrap: wrap;
+}
+.meta a {
+  color: var(--accent);
+}
+.meta a:hover {
+  text-decoration: underline;
+}
+.article .lead {
+  font-size: 1.065em;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  line-height: 1.82;
+  padding-left: 19px;
+  margin: 25px 0 28px;
+}
+.article h3 {
+  margin: 1.65em 0 0.58em;
+  color: var(--ink);
+  font-size: 1.31em;
+}
+.article h4 {
+  font-size: 1.06em;
+  margin: 0 0 0.6em;
+}
+.article p,
+.article ul,
+.article ol {
+  margin: 0.85em 0;
+}
+.article li {
+  margin: 0.4em 0;
+}
+.article li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.article strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.article :is(p, li, td, th, h4, label) a:not(.cite),
+.entry p a:not(.cite) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--shade);
+  text-underline-offset: 4px;
+}
+.cite {
+  font: 600 11px/1.45 var(--mono);
+  white-space: nowrap;
+  vertical-align: super;
+  color: var(--accent);
+  margin: 0 1px;
+  padding: 1px 4px;
+  background: var(--cover);
+  border-radius: 4px;
+}
+.cite:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+code {
+  font: 0.89em/1.7 var(--mono);
+  border-radius: 5px;
+  background: var(--rail);
+  padding: 0.1em 0.32em;
+  color: var(--accent);
+  white-space: pre-wrap;
+}
+pre {
+  margin: 18px 0;
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #172629;
+  color: #e0f6ef;
+}
+pre code {
+  display: block;
+  background: none;
+  color: inherit;
+  overflow-x: auto;
+  padding: 23px 20px 18px;
+  white-space: pre;
+  line-height: 1.8;
+  font-size: 0.86em;
+}
+pre button {
+  font-size: 12px;
+  font-weight: 550;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #2a4144;
+  color: #e1f3ef;
+  position: absolute;
+  top: 7px;
+  right: 8px;
+}
+pre button:hover {
+  color: white;
+  background: #375557;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+  margin: 21px 0;
+}
+table {
+  border-spacing: 0;
+  text-align: left;
+  width: 100%;
+  font-size: 0.91em;
+  line-height: 1.72;
+}
+th,
+td {
+  padding: 11px 14px;
+  vertical-align: top;
+  min-width: 6.5em;
+}
+th {
+  background: var(--rail);
+  font-weight: 650;
+}
+td {
+  border-top: 1px solid var(--soft);
+}
+td:first-child {
+  font-weight: 550;
+}
+.article aside,
+.deep,
+.tasks,
+.calc,
+.diagram {
+  margin: 23px 0;
+  padding: 20px 22px;
+  border-radius: 13px;
+  background: var(--rail);
+  font-size: 0.96em;
+  line-height: 1.82;
+}
+.article aside > :last-child,
+.deep > :last-child {
+  margin-bottom: 0;
+}
+.article aside h4,
+.deep h4,
+.calc h4 {
+  color: var(--accent);
+}
+.article aside.warn {
+  background: var(--warm);
+}
+.warn h4 {
+  color: var(--rust) !important;
+}
+.article aside.tip,
+.calc {
+  background: var(--cover);
+}
+.deep {
+  background: transparent;
+  border: 1px solid var(--shade);
+  border-left: 3px solid var(--accent);
+}
+.deep h4:before {
+  content: "深读";
+  margin-right: 10px;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 3px 8px;
+  font-size: 12px;
+  background: var(--cover);
+  border-radius: 6px;
+}
+.article:not(.full) .deep {
+  display: none;
+}
+.goDeep {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 550;
+  width: 100%;
+  margin: 1.3em 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9em;
+  background: var(--cover);
+}
+.diagram {
+  background: none;
+  border: 1px solid var(--soft);
+}
+.article ol.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 21px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.article .flow li {
+  background: var(--cover);
+  border-radius: 9px;
+  padding: 12px;
+  position: relative;
+  flex: 1 1 95px;
+  line-height: 1.6;
+  margin: 0;
+}
+.flow li + li:before {
+  content: "→";
+  position: absolute;
+  left: -19px;
+  top: calc(50% - 14px);
+  color: var(--accent);
+}
+.flow b,
+.flow span {
+  display: block;
+}
+.flow b {
+  font-size: 0.95em;
+  color: var(--accent);
+}
+.flow span {
+  font-size: 0.88em;
+  margin-top: 6px;
+}
+.tasks {
+  padding: 10px 18px;
+}
+.check {
+  cursor: pointer;
+  align-items: flex-start;
+  padding: 11px 0;
+  gap: 11px;
+  line-height: 1.75;
+}
+.check + .check {
+  border-top: 1px solid var(--soft);
+}
+.check input {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  margin: 5px 0 0;
+  cursor: pointer;
+}
+.check:has(input:checked) span {
+  color: var(--mut);
+}
+.calc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 15px;
+  margin: 17px 0;
+}
+.calc label {
+  font-size: 14px;
+  color: var(--text);
+}
+.calc input {
+  border: 1px solid var(--shade);
+  padding: 9px 11px;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 16px;
+  display: block;
+  margin-top: 5px;
+}
+.result {
+  font-size: 0.94em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.result output {
+  font-size: 1.5em;
+  font-weight: 650;
+  display: block;
+}
+.calc button {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+}
+.chapterNav,
+.markbar {
+  margin: 32px 0 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.markbar {
+  border-top: 1px solid var(--soft);
+  padding-top: 22px;
+}
+.chapterNav a {
+  font-weight: 550;
+  color: var(--accent);
+  font-size: 15px;
+  max-width: 47%;
+  line-height: 1.55;
+}
+.chapterNav a:last-child {
+  text-align: right;
+  margin-left: auto;
+}
+.catalog h1 {
+  margin-top: 5px;
+  font-size: 32px;
+}
+.catalog > p {
+  color: var(--mut);
+  font-size: 15px;
+}
+.filter,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--soft);
+  background: var(--rail);
+  margin: 18px 0;
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+  min-height: 124px;
+}
+.term,
+.source,
+.annotation {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--soft);
+}
+.term h3,
+.annotation h3 {
+  font-size: 18px;
+}
+.term p,
+.annotation p {
+  margin: 6px 0 9px;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+.source h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.source h3 a {
+  color: var(--accent);
+}
+.source h3 i {
+  font: 500 12px var(--mono);
+  padding-right: 10px;
+}
+.source .row {
+  gap: 9px;
+  font-size: 13px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+dialog {
+  margin: 9vh auto auto;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--soft);
+  width: min(620px, 94vw);
+  max-height: 82dvh;
+  overflow: auto;
+  padding: 0;
+  box-shadow: 0 20px 100px #14262740;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #101e274d;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#dialogbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--soft);
+  padding: 11px 20px;
+}
+#dialogbody {
+  padding: 18px 22px 24px;
+}
+#dialogbody .filter {
+  margin-top: 0;
+}
+.match {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--soft);
+}
+.match span {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 4px;
+}
+mark {
+  background: var(--cover);
+  color: var(--accent);
+  font-weight: 600;
+}
+#toast {
+  position: fixed;
+  bottom: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 17px;
+  z-index: 12;
+  border-radius: 11px;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+#toast.visible {
+  opacity: 1;
+}
+@media (min-width: 981px) {
+  body.compact #side {
+    display: none;
+  }
+  body.compact .main {
+    margin: 0;
+  }
+}
+@media (max-width: 1110px) {
+  :root {
+    --sw: 242px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .brand > svg {
+    width: 28px;
+  }
+  .hero {
+    padding: 25px;
+  }
+  .heroStats {
+    gap: 9px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 980px) {
+  .mobile {
+    display: inline-grid !important;
+  }
+  .main {
+    margin: 0;
+  }
+  #side {
+    display: none;
+    width: min(320px, 88vw);
+    box-shadow: 0 10px 40px #172e322b;
+  }
+  .drawer #side {
+    display: flex;
+  }
+  body.drawer {
+    overflow: hidden;
+  }
+  #shade {
+    position: fixed;
+    inset: 0;
+    background: #0e252b66;
+    z-index: 8;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  #toolbar {
+    padding: 0 3%;
+  }
+  .tools {
+    margin-left: 0;
+  }
+  #content {
+    padding-top: 22px;
+    width: 92%;
+  }
+}
+@media (max-width: 730px) {
+  :root {
+    --bar: 58px;
+  }
+  .crumb,
+  .desk {
+    display: none !important;
+  }
+  #toolbar {
+    justify-content: space-between;
+    gap: 3px;
+    padding: 0 2%;
+  }
+  .tools {
+    gap: 2px;
+  }
+  #modes button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  #content {
+    padding-top: 16px;
+  }
+  .hero {
+    padding: 23px 22px;
+    border-radius: 17px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: 32px;
+    max-width: 82%;
+    margin: 11px 0 12px;
+  }
+  .hero svg.art {
+    position: absolute;
+    right: -4%;
+    top: 0;
+    width: 30%;
+    max-width: 170px;
+    z-index: -1;
+    opacity: 0.78;
+  }
+  .hero p {
+    max-width: 95%;
+    font-size: 15px;
+  }
+  .heroStats {
+    margin: 14px 0 18px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .hero .row {
+    gap: 13px;
+  }
+  .hero .pill {
+    padding: 10px 15px;
+  }
+  .hero .link {
+    font-size: 13px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .sectionHead {
+    padding: 21px 0 12px;
+    gap: 4px;
+  }
+  .sectionHead h2 {
+    font-size: 20px;
+  }
+  .sectionHead small {
+    font-size: 12px;
+  }
+  .entry {
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .entry p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .chapNo {
+    font-size: 22px;
+    min-width: 28px;
+  }
+  .chapTitle h3 {
+    font-size: 17px;
+  }
+  .chapTitle {
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .chapTitle .small {
+    font-size: 11px;
+    gap: 3px;
+    line-height: 2;
+  }
+  .chaplinks {
+    gap: 7px 10px;
+  }
+  .chaplinks a {
+    padding: 0;
+    font-size: 12px;
+    border: 0;
+  }
+  .groupTitle {
+    font-size: 12px;
+  }
+  .article,
+  .catalog {
+    padding: 0 4px;
+  }
+  .article h1 {
+    font-size: 28px;
+    margin: 11px 0;
+  }
+  .article .lead {
+    padding-left: 13px;
+    margin: 19px 0;
+    font-size: 1em;
+  }
+  .article h3 {
+    font-size: 1.22em;
+  }
+  .article ul,
+  .article ol {
+    padding-left: 1.55em;
+  }
+  .article aside,
+  .deep,
+  .tasks,
+  .calc,
+  .diagram {
+    padding: 15px;
+  }
+  .article ol.flow {
+    display: block;
+  }
+  .flow li + li:before {
+    content: "↓";
+    top: -23px;
+    left: 15px;
+  }
+  .flow li + li {
+    margin-top: 24px;
+  }
+  .catalog h1 {
+    font-size: 26px;
+  }
+  .meta {
+    gap: 10px;
+  }
+  #dialogbody {
+    padding: 16px;
+  }
+  .calc-fields {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result output {
+    font-size: 1.3em;
+  }
+  .notehint {
+    font-size: 12px;
+  }
+  .table-wrap {
+    font-size: 0.98em;
+  }
+}
+@media (max-width: 450px) {
+  .hero h1 {
+    font-size: 28px;
+    max-width: 91%;
+  }
+  .hero svg.art {
+    width: 23%;
+    right: 1%;
+    top: 4px;
+    opacity: 0.48;
+  }
+  .hero {
+    padding: 20px 17px;
+  }
+  .hero p {
+    max-width: none;
+  }
+  .hero .row {
+    gap: 10px;
+  }
+  .heroStats {
+    gap: 6px;
+  }
+  .hero .link {
+    font-size: 12px;
+  }
+  #modes button {
+    padding: 6px 8px;
+  }
+  .icon {
+    width: 30px;
+  }
+  #toast {
+    width: max-content;
+    max-width: 90%;
+  }
+  .meta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #modes button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .heroStats i {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 25px;
+  }
+  .hero .pill {
+    font-size: 13px;
+  }
+  .hero .link {
+    gap: 3px;
+  }
+  .hero svg.art {
+    display: none;
+  }
+}
+@page {
+  margin: 18mm 16mm;
+}
+@media print {
+  body {
+    background: white !important;
+    --ink: #111 !important;
+    --text: #222 !important;
+    --mut: #333 !important;
+    --bg: white !important;
+    --accent: #14453d !important;
+    --paper: white !important;
+    --cover: #eff6f5 !important;
+    --rail: #f7f8f8 !important;
+    --warm: #fff8eb !important;
+    --fs: 11pt !important;
+    overflow: visible !important;
+  }
+  .shell,
+  dialog,
+  .skip,
+  #toast,
+  .link,
+  .goDeep,
+  pre button,
+  .calc button {
+    display: none !important;
+  }
+  #printed {
+    display: block !important;
+  }
+  .article,
+  .catalog {
+    max-width: none;
+    break-before: page;
+  }
+  .article {
+    line-height: 1.67;
+  }
+  .article h1 {
+    font-size: 23pt;
+  }
+  .article h3,
+  .article h4,
+  .catalog h3 {
+    break-after: avoid;
+  }
+  .article h3 {
+    margin-top: 1em;
+  }
+  .article pre {
+    background: #f3f5f5;
+    color: #222;
+    overflow: visible;
+  }
+  pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 9px;
+  }
+  .article aside,
+  .diagram,
+  .calc,
+  .tasks,
+  .deep,
+  .source,
+  .term,
+  .entry,
+  tr {
+    break-inside: avoid;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  table {
+    table-layout: fixed;
+    font-size: 10pt;
+  }
+  td,
+  th {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    padding: 6px;
+  }
+  #printed .source a:after {
+    content: "  " attr(href);
+    display: block;
+    overflow-wrap: anywhere;
+    font: 9pt/1.4 var(--mono);
+    color: #333;
+    margin-top: 5px;
+  }
+  .source .row {
+    display: none;
+  }
+  .calc input {
+    border: none;
+    padding: 0;
+    background: transparent;
+    font-size: 11pt;
+  }
+}
+
+@media (max-width: 730px) {
+  .hero .eyebrow {
+    max-width: 72%;
+    line-height: 1.5;
+  }
+  .hero h1 {
+    max-width: 77%;
+  }
+  .hero svg.art {
+    top: 12px;
+    right: 0;
+    width: 25%;
+    opacity: 0.85;
+  }
+}
+@media (max-width: 360px) {
+  .hero .eyebrow,
+  .hero h1 {
+    max-width: none;
+  }
+}
+@media (max-height: 650px) {
+  #side {
+    overflow-y: auto;
+  }
+  #outline {
+    overflow: visible;
+    flex: auto;
+  }
+}
+.catalog .tasks {
+  font-size: 16px;
+}
+.expandBox {
+  margin-top: 28px;
+  border-top: 1px solid var(--soft);
+  padding: 16px 0 0;
+}
+.expandBox p.small {
+  margin: 6px 0 0;
+}
+#request {
+  min-height: 190px;
+}
+#memo {
+  min-height: 130px;
+}
+@media (max-width: 730px) {
+  .hero .eyebrow {
+    letter-spacing: 0.06em;
+  }
+  .article .flow li + li {
+    margin-top: 24px;
+  }
+  .article .flow li + li:before {
+    top: -25px;
+  }
+}
+@media print {
+  body #printed {
+    display: block !important;
+  }
+}
+/* Typeset the guide, compact index and margin notes independently. */
+:root {
+  --bar: 54px;
+  --sw: 270px;
+  --fs: 16px;
+  --rail: #f7f8f9;
+  --ink: #16212d;
+  --mut: #617080;
+  --text: #293443;
+  --soft: #e4e8ed;
+}
+body[data-art="network"]:not([data-dark]) {
+  --accent: #3856ad;
+  --shade: #d4def4;
+  --cover: #eef3fc;
+  --glint: #e07538;
+  --rail: #f7f8fb;
+}
+body[data-art="auto"]:not([data-dark]) {
+  --accent: #9b4726;
+  --cover: #f9eee7;
+  --shade: #efcfb9;
+  --rail: #f8f8f6;
+  --ink: #252525;
+  --text: #312f2c;
+  --mut: #716960;
+}
+body[data-art="auto"][data-dark] {
+  --accent: #f5c398;
+  --cover: #392d27;
+  --shade: #885737;
+}
+#side {
+  padding: 0 11px 10px;
+}
+.brand {
+  font-size: 18px;
+  gap: 8px;
+  letter-spacing: -0.3px;
+}
+.brand > svg {
+  width: 24px;
+  height: 24px;
+}
+#resizer {
+  position: absolute;
+  inset: 0 -4px 0 auto;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+#resizer:hover,
+#resizer:focus-visible,
+.dragging #resizer {
+  background: var(--accent);
+  opacity: 0.35;
+}
+.dragging {
+  user-select: none;
+  cursor: col-resize;
+}
+.searchbtn {
+  font-size: 13px;
+  padding: 7px 9px;
+  margin: 1px 2px 9px;
+  border-radius: 7px;
+}
+#links {
+  padding-bottom: 8px;
+}
+#side .navrow {
+  padding: 5px 9px;
+  font-size: 13px;
+  min-height: 29px;
+  border-radius: 5px;
+  line-height: 1.45;
+  gap: 9px;
+  margin: 0;
+}
+#links .navrow svg {
+  width: 15px;
+  height: 15px;
+}
+#side .num {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.outline-caption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mut);
+  padding: 13px 9px 5px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+#outline {
+  padding-right: 1px;
+  overscroll-behavior: contain;
+}
+#outline summary {
+  padding: 9px 7px 5px;
+  font-size: 13px;
+  font-weight: 630;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+#outline i,
+#right i {
+  display: inline-block;
+  color: var(--mut);
+  font: 11px var(--mono);
+  min-width: 24px;
+}
+#outline .navrow {
+  padding: 5px 5px 5px 9px;
+  gap: 4px;
+  align-items: flex-start;
+}
+#outline .navrow .index {
+  min-width: 26px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+#outline .navrow .active {
+  background: var(--cover);
+}
+#outline .subtoc {
+  margin: 3px 0 5px 19px;
+  padding-left: 11px;
+  gap: 1px;
+}
+#outline .subtoc a {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.local {
+  padding-top: 8px;
+  font-size: 12px;
+}
+.track {
+  margin: 5px 0;
+  height: 3px;
+}
+.crumb {
+  font-size: 13px;
+}
+#toolbar {
+  padding: 0 2.5%;
+}
+#modes {
+  padding: 2px;
+  border-radius: 7px;
+}
+#modes button {
+  font-size: 12.5px;
+  border-radius: 5px;
+  padding: 5px 13px;
+}
+#pagegrid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(195px, 17.1vw, 244px);
+  padding: 0 clamp(24px, 3.1vw, 54px);
+  gap: clamp(23px, 3.1vw, 54px);
+}
+#content {
+  width: 100%;
+  min-width: 0;
+  padding-top: 26px;
+  max-width: 860px;
+}
+#right {
+  color: var(--mut);
+  font-size: 12.5px;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--bar) + 24px);
+  border-left: 1px solid var(--soft);
+  max-height: calc(100dvh - var(--bar) - 45px);
+  padding: 0 6px 14px 17px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+#right h4 {
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 620;
+  margin: 18px 0 7px;
+  padding-top: 15px;
+  border-top: 1px solid var(--soft);
+}
+#right h4:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+#right > a,
+#right > button {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  align-items: baseline;
+  line-height: 1.5;
+  font-size: 12.5px;
+  padding: 5px 0;
+}
+#right > button svg {
+  align-self: center;
+}
+#right .here,
+#right .here i,
+#right button:hover i {
+  color: var(--accent);
+  font-weight: 630;
+}
+#right i {
+  min-width: 18px;
+}
+#right em {
+  margin-left: auto;
+  font: 12px var(--mono);
+}
+#right .pills,
+.gloss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gloss {
+  margin-top: 30px;
+}
+.gloss h4 {
+  width: 100%;
+  font-size: 14px;
+}
+#right .pills button,
+.gloss button {
+  padding: 4px 7px;
+  background: var(--rail);
+  border: 1px solid var(--soft);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#right .pills button:hover,
+.gloss button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#content .hero {
+  display: block;
+  padding: 0 0 20px;
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--soft);
+}
+#content .hero > div {
+  position: relative;
+  z-index: 1;
+}
+#content .hero svg.art {
+  position: absolute;
+  right: 0;
+  top: 3px;
+  max-width: 29%;
+  height: 156px;
+  width: 226px;
+  max-height: none;
+  transform: none;
+  opacity: 1;
+}
+#content .hero h1 {
+  font-size: clamp(26px, 2.35vw, 34px);
+  margin: 10px 0;
+  letter-spacing: -0.035em;
+  width: 71%;
+}
+#content .hero p {
+  font-size: 14px;
+  margin: 0;
+  width: 69%;
+  line-height: 1.72;
+}
+.eyebrow,
+.hero .eyebrow {
+  font-size: 11.5px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+#content .heroStats {
+  font-size: 12.5px;
+  gap: 6px 9px;
+  flex-wrap: wrap;
+  margin: 12px 0 15px;
+  width: 72%;
+}
+.heroStats b {
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 620;
+}
+#content .hero .row {
+  margin: 0;
+  gap: 14px;
+}
+.pill,
+.hero .pill {
+  padding: 7px 13px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+#content .hero .link,
+.link {
+  font-size: 13px;
+}
+.scope {
+  font-size: 12.5px;
+  line-height: 1.67;
+  padding-top: 10px;
+}
+.sectionHead {
+  padding: 18px 0 9px;
+}
+.sectionHead h2 {
+  font-size: 18px;
+}
+.viewSwitch {
+  font-size: 12.5px;
+  gap: 3px;
+  color: var(--mut);
+}
+.viewSwitch button {
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.viewSwitch [aria-pressed="true"] {
+  background: var(--cover);
+  color: var(--accent);
+  font-weight: 600;
+}
+.groupTitle {
+  margin: 17px 0 2px;
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.groupTitle span {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 580;
+}
+.entry {
+  gap: 12px;
+  padding: 12px 0 13px;
+}
+.chapNo {
+  font: 500 13px/1.8 var(--mono);
+  min-width: 20px;
+  letter-spacing: 0;
+}
+.chapTitle {
+  margin-bottom: 4px;
+}
+.chapTitle h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.chapTitle .small {
+  font-size: 11.5px;
+  gap: 4px;
+}
+.entry p {
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+.chaplinks {
+  margin-top: 6px;
+  gap: 6px 0;
+}
+.chaplinks a {
+  padding: 0 9px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.short .entry {
+  padding: 8px 0;
+}
+.short .entry p,
+.short .chaplinks {
+  display: none;
+}
+.short .chapTitle {
+  margin: 0;
+}
+.short .chapTitle h3 {
+  font-size: 14.5px;
+}
+.article {
+  line-height: 1.78;
+  counter-reset: subhead;
+}
+.article h1,
+.catalog h1 {
+  font-size: 27px;
+  margin: 8px 0;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+.meta,
+.meta button {
+  font-size: 12px;
+  gap: 6px 13px;
+}
+.article .lead {
+  font-size: 1em;
+  margin: 18px 0;
+  padding: 1px 0 1px 15px;
+  line-height: 1.75;
+}
+.article h3 {
+  font-size: 1.24em;
+  margin: 1.35em 0 0.6em;
+  line-height: 1.54;
+}
+.article h3[data-number]:before {
+  content: attr(data-number);
+  font: 500 0.72em var(--mono);
+  color: var(--accent);
+  margin-right: 10px;
+}
+.article p,
+.article ul,
+.article ol {
+  margin: 0.7em 0;
+}
+.article li {
+  margin: 0.24em 0;
+}
+.article > h4 {
+  margin-top: 1.2em;
+}
+.article blockquote {
+  font-size: 0.95em;
+  margin: 16px 0;
+  padding: 8px 16px;
+  border-left: 3px solid var(--shade);
+  color: var(--text);
+  background: var(--rail);
+}
+.article aside,
+.article .deep,
+.article .tasks,
+.article .calc,
+.article .diagram {
+  border-radius: 7px;
+  padding: 15px 18px;
+  margin: 18px 0;
+}
+.table-wrap,
+pre {
+  margin: 16px 0;
+  border-radius: 7px;
+}
+th,
+td {
+  padding: 9px 11px;
+}
+.catalog > .filter {
+  font-size: 14px;
+  margin: 12px 0;
+  padding: 9px 11px;
+}
+.catalog > p {
+  font-size: 14px;
+}
+#list .term {
+  display: grid;
+  grid-template-columns: 23fr 53fr 24fr;
+  gap: 14px;
+  align-items: start;
+  padding: 13px 0;
+}
+#list .term h3 {
+  font-size: 14px;
+}
+#list .term .link {
+  font-size: 12.5px;
+  font-weight: 480;
+}
+#list .term p {
+  font-size: 14px;
+  line-height: 1.68;
+  margin: 0;
+}
+.source h3 {
+  font-size: 15px;
+}
+.source,
+.annotation {
+  padding: 12px 0;
+}
+.article .plate,
+.picture {
+  margin: 19px 0;
+  padding: 16px;
+  border: 1px solid var(--soft);
+  background: var(--paper);
+  border-radius: 8px;
+  break-inside: avoid;
+}
+.plate figcaption {
+  font-weight: 610;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 13px;
+}
+.plate ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.plate ol li {
+  font-size: 13px;
+  line-height: 1.6;
+  counter-increment: step;
+  margin: 0;
+}
+.plate b {
+  color: var(--accent);
+  font-weight: 610;
+}
+.plate span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+}
+.chain ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  gap: 8px;
+}
+.chain ol li {
+  background: var(--cover);
+  padding: 12px;
+  border-radius: 5px;
+}
+.chain li:before {
+  content: counter(step, decimal-leading-zero) "  →";
+  display: block;
+  font: 12px var(--mono);
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.timeline ol li {
+  display: grid;
+  grid-template-columns: minmax(87px, 23%) 1fr;
+  gap: 16px;
+  position: relative;
+  border-left: 1px solid var(--shade);
+  padding: 7px 0 7px 18px;
+  margin: 0 0 0 4px;
+}
+.timeline ol li:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.timeline span {
+  margin: 0;
+}
+.bars ol li {
+  display: grid;
+  grid-template-columns: minmax(95px, 28%) 1fr minmax(45px, auto);
+  gap: 9px;
+  align-items: center;
+  padding: 5px 0;
+}
+.bars ol li i {
+  display: block;
+  background: var(--rail);
+  height: 13px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bars ol li em {
+  height: 100%;
+  background: var(--accent);
+  display: block;
+  border-radius: 2px;
+  opacity: 0.83;
+  print-color-adjust: exact;
+}
+.bars strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.picture button {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.picture img {
+  max-width: 100%;
+  max-height: 396px;
+  display: block;
+  margin: auto;
+}
+.picture figcaption {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--mut);
+  margin-top: 11px;
+}
+#dialog.wide {
+  width: min(1180px, 96vw);
+  max-width: 96vw;
+}
+.zoomed {
+  display: block;
+  max-width: 100%;
+  margin: auto;
+}
+@media (max-width: 1160px) {
+  #pagegrid {
+    display: block;
+    max-width: 905px;
+  }
+  #right {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  #resizer {
+    display: none;
+  }
+  #pagegrid {
+    padding: 0 4%;
+  }
+  #side .navrow {
+    min-height: 34px;
+  }
+}
+@media (max-width: 730px) {
+  #toolbar {
+    padding: 0 2%;
+  }
+  #modes button {
+    font-size: 12.5px;
+    padding: 6px 7px;
+  }
+  #content {
+    padding-top: 17px;
+  }
+  #content .hero .eyebrow,
+  #content .hero h1 {
+    width: 76%;
+    max-width: none;
+    min-height: 0;
+  }
+  #content .hero .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+  #content .hero h1 {
+    font-size: 24px;
+    margin: 7px 0 12px;
+  }
+  #content .hero svg.art {
+    top: 0;
+    height: 70px;
+    max-width: 24%;
+  }
+  #content .hero p,
+  #content .heroStats {
+    width: 100%;
+    max-width: none;
+  }
+  #content .heroStats {
+    gap: 5px 8px;
+    margin: 10px 0;
+  }
+  #content .hero {
+    padding-bottom: 14px;
+  }
+  #content .hero .pill {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  #content .hero .link {
+    font-size: 12px;
+  }
+  .entry {
+    gap: 8px;
+  }
+  .chapTitle h3 {
+    font-size: 15.5px;
+  }
+  .article h1,
+  .catalog h1 {
+    font-size: 23px;
+  }
+  .article h3 {
+    font-size: 1.17em;
+  }
+  #list .term {
+    display: block;
+  }
+  #list .term p {
+    margin: 5px 0;
+  }
+  .plate.chain ol {
+    grid-template-columns: 1fr;
+  }
+  .timeline ol li {
+    display: block;
+  }
+  .article .plate,
+  .picture {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #modes button {
+    padding: 5px;
+    font-size: 11.5px;
+  }
+  #toolbar {
+    gap: 1px;
+  }
+  #toolbar .icon {
+    width: 28px;
+  }
+}
+@media print {
+  #right,
+  .viewSwitch,
+  .gloss {
+    display: none !important;
+  }
+  .picture img {
+    max-height: 290px;
+  }
+  .article h1 {
+    font-size: 23px;
+  }
+  .article h3 {
+    font-size: 18px;
+  }
+}
+
+.imageViewport {
+  overflow: auto;
+  max-height: 60dvh;
+  margin-top: 12px;
+  overscroll-behavior: contain;
+}
+.zoomed.native {
+  max-width: none;
+  width: auto;
+  min-width: 100%;
+}
+.compareButton {
+  display: block;
+  margin: -7px 0 19px auto;
+  font-size: 12px;
+  color: var(--accent);
+}
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.choices select,
+.choices > div {
+  width: 100%;
+  min-width: 0;
+  background: var(--rail);
+  font-size: 14px;
+  line-height: 1.7;
+  border-radius: 6px;
+  padding: 10px;
+  color: var(--text);
+}
+.choices select {
+  border: 1px solid var(--soft);
+  font-size: 13px;
+}
+#comparison h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+#comparison {
+  overflow-wrap: anywhere;
+}
+#dialog.wide #dialogtitle {
+  font-size: 14px;
+  max-height: 22vh;
+  overflow: auto;
+}
+@media print {
+  .compareButton {
+    display: none;
+  }
+}
+
+#right i {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#right a i {
+  min-width: 32px;
+}
+#right a span {
+  min-width: 0;
+}
+.table-wrap {
+  overscroll-behavior-x: contain;
+}
+
+/* New chapters join the document without replacing the reader's current text. */
+html:has(#stream) {
+  overflow-anchor: none;
+}
+#stream > .article {
+  display: flow-root;
+  padding-bottom: 32px;
+}
+#stream > .article:not([data-ordinal="0"]) {
+  padding-top: 25px;
+  border-top: 1px solid var(--shade);
+}
+#stream > .article:not([data-ordinal="0"]) .eyebrow {
+  font-weight: 620;
+}
+#stream .markbar {
+  margin-top: 17px;
+  padding-top: 14px;
+}
+#stream .expandBox {
+  margin-top: 20px;
+}
+#stream .gloss {
+  margin-top: 19px;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="shell">
+<button id="shade" aria-label="收起目录" hidden></button>
+<aside id="side" aria-label="手册目录">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 5l11 4v19L3 24zM17 9l12-5v19l-12 5z" fill="currentColor"/><path d="M7 3l9 3 8-4M21 12l5-2m-5 7 5-2" stroke="currentColor" stroke-width="1.5"/><path d="M21 12l5-2m-5 7 5-2" stroke="var(--rail)" stroke-width="1.5"/></svg>Knowledge Mastery<button data-do="sidebar" class="mobile icon" title="收起目录" aria-label="收起目录" data-icon="close"></button></div>
+  <button class="searchbtn" data-do="search"><span data-icon="search"></span>搜索手册<kbd>⌘ K</kbd></button>
+  <nav id="links" aria-label="书内导航"></nav>
+  <div class="outline-caption">全书目录<button data-do="fold">全部收起</button></div>
+  <div id="outline"></div>
+  <div class="local"><div class="between"><span>阅读进度</span><span id="progress"></span></div><div class="track"><div></div></div><div class="between"><small id="saveHint">记录仅保存在本浏览器</small><button data-do="notes" class="link">导出</button></div></div>
+  <div id="resizer" role="separator" tabindex="0" aria-label="目录宽度" aria-orientation="vertical" aria-valuemin="232" aria-valuemax="392" aria-valuenow="270"></div>
+</aside>
+<div class="main">
+  <header id="toolbar">
+    <button class="icon" id="sidebutton" data-do="sidebar" aria-label="切换目录" title="切换目录" data-icon="panel"></button>
+    <a href="#overview" class="crumb" id="crumb"></a>
+    <div id="modes" role="group" aria-label="阅读深度">
+      <button data-mode="overview">全貌速览</button><button data-mode="read">系统阅读</button><button data-mode="deep">深度探索</button>
+    </div>
+    <div class="tools">
+      <button data-do="search" class="mobile icon" aria-label="搜索" title="搜索" data-icon="search"></button>
+      <button class="icon desk" data-do="theme" title="切换明暗" aria-label="切换明暗" id="theme"></button>
+      <button class="icon" data-do="more" aria-label="阅读设置和导出" aria-expanded="false" title="阅读设置和导出" data-icon="more"></button>
+    </div>
+    <div id="more" hidden>
+      <div class="between adjust">正文字号 <button data-do="less">A−</button><b id="fontVal"></b><button data-do="larger">A+</button></div>
+      <button data-do="theme"><span data-icon="moon"></span>切换明暗</button>
+      <button data-do="md"><span data-icon="down"></span>下载 Markdown 源稿</button>
+      <button data-do="notes"><span data-icon="notebook"></span>导出个人阅读记录</button>
+      <button data-do="print"><span data-icon="print"></span>打印全书 / 保存 PDF</button>
+    </div>
+    <div id="position"></div>
+  </header>
+  <div id="pagegrid"><main id="content" tabindex="-1"><noscript>阅读器需要 JavaScript。也可以用文本编辑器阅读配套的 Markdown 文档。</noscript></main><nav id="right" aria-label="页内导航"></nav></div>
+</div>
+</div>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 246" aria-hidden="true">
+ <defs>
+  <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="currentColor"/></pattern>
+  <pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V5" stroke="currentColor" stroke-width="1"/></pattern>
+  <g id="point"><circle r="10" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><circle r="4" fill="currentColor"/></g>
+ </defs>
+ <path d="M19 26h316v193H19z" fill="url(#dots)" opacity=".47"/>
+ <circle cx="185" cy="120" r="107" fill="none" stroke="currentColor" stroke-opacity=".22"/>
+ <g stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
+ <path d="M42 155 171 84l152 77-131 73z" fill="var(--cover)"/>
+ <path d="m42 149 129-71 152 77-131 73z" fill="url(#stripe)"/>
+ <path d="M42 141 171 70l152 77-131 73z" fill="var(--paper)"/>
+ <path d="M42 141v-12l150 77v14z" fill="currentColor"/>
+ <path d="M192 206v14l131-73v-12z" fill="var(--shade)"/>
+ <path d="M42 129 171 58l152 77-131 71z" fill="var(--paper)"/>
+ <path d="M86 136 178 86l109 56-90 50z" fill="url(#dots)" opacity=".5"/>
+ <path d="M42 106 171 35l152 77-131 71z" fill="var(--cover)" fill-opacity=".9"/>
+ <path d="m42 106 150 77v5L42 111z" fill="var(--shade)"/>
+ <path d="M192 183v5l131-71v-5z" fill="currentColor"/>
+ <path d="M42 106v23m150 54v23m131-94v23M171 35V14M70 98V56m215 41V43" stroke-dasharray="3 4" opacity=".7" fill="none"/>
+ </g>
+ <g stroke="currentColor" stroke-width="4.7" fill="none" stroke-linecap="round"><path d="m89 112 103-58Q202 48 212 49l61-1"/><path d="M133 87q10-6 28 4l24 12q14 7 27-1l62-36" /></g>
+ <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"><path d="M89 112v22M133 87v25M188 57v25m47 6v28m38-68v25"/></g>
+ <use href="#point" x="89" y="112"/><use href="#point" x="133" y="87"/><use href="#point" x="188" y="57"/><use href="#point" x="237" y="88"/><use href="#point" x="273" y="48"/>
+ <circle cx="275" cy="66" r="7" fill="var(--glint)" stroke="var(--paper)" stroke-width="2"/>
+ <path d="M52 63h14m-7-7v14m211 111h16m-8-8v16" stroke="currentColor" stroke-width="1.4"/>
+</svg>
+</template>
+<dialog id="dialog"><div id="dialogbar" class="between"><strong id="dialogtitle"></strong><button class="icon" id="dismiss" aria-label="关闭" data-icon="close"></button></div><div id="dialogbody"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="printed"></div>
+<script type="application/json" id="handbook">{"id":"git-github","title":"Git 与 GitHub","subtitle":"从一张咖啡馆菜单学会保存版本、对照改动、与同伴合并提案，最后判断一个公开项目能否拿来用。","chapters":[{"topics":[{"id":"where-h1","title":"一条消息里的三个问题"},{"id":"where-h2","title":"接到“没看到”时要问什么"}],"refs":["S1","S2","S15","S3"],"links":["review","sync"],"checks":0,"deep":1,"calculators":0,"flows":1,"tables":1,"diagrams":0,"images":[],"summary":"一份菜单可以有四种状态。你保存了文件，Git 记录了版本，团队仓库收到了版本，同伴把版本合进了自己的工作区。四件事各有证据。先判断哪一步已经发生，就知道下一步该查什么。","body":"\u003ch3 id=\"where-h1\"\u003e一条消息里的三个问题\u003c/h3\u003e\n\u003cp\u003e周五下午，店长发来消息，“燕麦奶加价我已经改过了，你那边怎么还是旧菜单？”你在共享群里翻了半天，找到了三个文件，名字分别叫“终稿”“终稿新”和“打印用”。文件名没有告诉你，哪份保留了同事昨天改过的营业时间。\u003c/p\u003e\n\u003cp\u003e换一种管理方式。把菜单、营业时间和说明放在一个项目里，每次定稿时，记下当时项目里有哪些文件、内容是什么、这次为何要改。Git 负责在自己的电脑里保存这样的版本记录，还能比较两次记录、合并不同人的工作。GitHub 可以在网上托管 Git 仓库，提供讨论、评审和自动检查等协作工具。\u003ca class=\"cite\" href=\"#source/S1\" data-ref=\"S1\"\u003e1\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S2\" data-ref=\"S2\"\u003e2\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"diagram\"\u003e\u003ch4\u003e从你手里到同伴手里\u003c/h4\u003e\u003col class=\"flow\"\u003e\u003cli\u003e\u003cb\u003e保存\u003c/b\u003e\u003cspan\u003e编辑器把改动写入本地文件\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e提交\u003c/b\u003e\u003cspan\u003eGit 把选好的内容记进本地历史\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e推送\u003c/b\u003e\u003cspan\u003e团队仓库接受指定分支的更新\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e接收\u003c/b\u003e\u003cspan\u003e同伴获取这次更新并整合到自己的分支\u003c/span\u003e\u003c/li\u003e\u003c/ol\u003e\u003c/section\u003e\n\u003cp\u003e这条路线描述的是直接共享一个分支的简化情形。团队若要求\u003ca href=\"#read/review\"\u003e先评审再合并\u003c/a\u003e，推送通常只把提案送到另一条分支，还要等它合入正式版。这个区别能解释为什么 GitHub 已经显示新提交，店长却依然看不到新菜单。\u003c/p\u003e\n\u003ch3 id=\"where-h2\"\u003e接到“没看到”时要问什么\u003c/h3\u003e\n\u003cdiv class=\"table-wrap\"\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003e问题\u003c/th\u003e\u003cth scope=\"col\"\u003e最有用的证据\u003c/th\u003e\u003cth scope=\"col\"\u003e证据的边界\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003e我到底存下了什么\u003c/td\u003e\u003ctd\u003e在编辑器里重新打开磁盘文件\u003c/td\u003e\u003ctd\u003e只知道工作文件的内容\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e哪个版本收进了加价说明\u003c/td\u003e\u003ctd\u003e对照提交编号与当时的菜单\u003c/td\u003e\u003ctd\u003e能定位本地记录，尚不知团队是否接收\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e大家看的是同一份吗\u003c/td\u003e\u003ctd\u003e对照仓库、分支和具体提交\u003c/td\u003e\u003ctd\u003e同名分支可以停在不同的版本\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003e如果 GitHub 暂时打不开，你仍能在已有的本地仓库里提交、比较和阅读已有历史。若只在电脑上保存过，换一台电脑登录 GitHub 也不会凭空找回文件。一台断网的电脑最多能完成流程图里的哪一步？通常能完成前两步。如果共享仓库也在本机，甚至连推送都能做，\u003ca href=\"#read/sync\"\u003e双人同步演习\u003c/a\u003e会展示这个例外。\u003ca class=\"cite\" href=\"#source/S2\" data-ref=\"S2\"\u003e2\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S15\" data-ref=\"S15\"\u003e15\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e同一个菜单为什么能有两个版本号\u003c/h4\u003e\u003cp\u003eGit 可以让两次提交引用相同的文件内容。一次提交还记录了作者、时间、说明和指向先前提交的关系。假如有人先把加价改错，随后又改回，最终菜单和最初菜单可以逐字相同，历史里却多了两次决定。想知道今天能否打印，只比较成品内容就行。想解释收银台昨天为何算错钱，就必须查它经过了哪些版本。\u003ca class=\"cite\" href=\"#source/S3\" data-ref=\"S3\"\u003e3\u003c/a\u003e\u003c/p\u003e\u003c/section\u003e","id":"where","title":"保存后，谁看得见","size":826},{"topics":[{"id":"start-h1","title":"先把实验和日常工作隔开"},{"id":"start-h2","title":"从一份普通文件到可以点名的版本"}],"refs":["S4","S5","S6","S7","S8","S9","S10","S11"],"links":["stage"],"checks":0,"deep":1,"calculators":0,"flows":0,"tables":0,"diagrams":0,"images":[],"summary":"把演习放在新目录里，先确认操作位置，再创建一个仓库。第一次提交后，用 Git 读出刚保存的菜单。做到这一步，你已经拥有一份可追溯的本地记录，无需注册账号或连接网络。","body":"\u003ch3 id=\"start-h1\"\u003e先把实验和日常工作隔开\u003c/h3\u003e\n\u003cp\u003e实操段落使用 Git 2.28 或更新版本，以及 macOS 或 Linux 的 Bash、Zsh。先在可写、独立于其他项目的文件夹打开终端。仅在这个窗口中按顺序做一次。遇到报错，先停下来核对目录和上一步的输出。若进入了分页阅读画面，按 \u003ccode\u003eq\u003c/code\u003e 退出。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit --version\nlab=$(mktemp -d ./menu-lab.XXXXXXXX) \u0026amp;\u0026amp; cd \u0026quot;$lab\u0026quot; \u0026amp;\u0026amp; mkdir cafe \u0026amp;\u0026amp; cd cafe\npwd\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e检查最后一行，路径应该以 \u003ccode\u003emenu-lab.\u003c/code\u003e 加一段随机字符、再接 \u003ccode\u003e/cafe\u003c/code\u003e 结尾。记下完整路径，稍后另开窗口时可以据此回来。以下步骤只在这个新建的 \u003ccode\u003ecafe\u003c/code\u003e 里继续。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit init -b main\ngit config --local user.name \u0026quot;Menu Learner\u0026quot;\ngit config --local user.email \u0026quot;learner@example.invalid\u0026quot;\ngit rev-parse --show-toplevel\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003egit init\u003c/code\u003e 创建仓库的管理目录 \u003ccode\u003e.git\u003c/code\u003e，\u003ccode\u003e-b main\u003c/code\u003e 指定首个分支名。最后一行输出仓库根目录，应指向刚才的 \u003ccode\u003ecafe\u003c/code\u003e。两条 \u003ccode\u003e--local\u003c/code\u003e 命令把练习用署名写到这个仓库，其他项目的设置保持原样。提交署名回答谁写下了记录，登录和仓库权限另行管理。\u003ca class=\"cite\" href=\"#source/S4\" data-ref=\"S4\"\u003e4\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S5\" data-ref=\"S5\"\u003e5\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S6\" data-ref=\"S6\"\u003e6\u003c/a\u003e\u003c/p\u003e\n\u003ch3 id=\"start-h2\"\u003e从一份普通文件到可以点名的版本\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003eprintf \u0026#x27;%s\\n\u0026#x27; \u0026#x27;美式 18 元\u0026#x27; \u0026#x27;拿铁 24 元\u0026#x27; \u0026gt; menu.txt\ngit status --short\ngit add -- menu.txt\ngit diff --cached\ngit commit -m \u0026quot;记录开店首日的两款饮品和价格\u0026quot;\ngit log -1 --oneline\ngit show HEAD:menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e第一次看状态时，\u003ccode\u003e?? menu.txt\u003c/code\u003e 表示这个新文件还没有进入跟踪范围。执行 \u003ccode\u003eadd\u003c/code\u003e 后，\u003ccode\u003ediff --cached\u003c/code\u003e 应显示两行带加号的饮品记录。第一次提交之前没有旧版本可比较，这时它会列出所有已暂存的内容。\u003ca class=\"cite\" href=\"#source/S7\" data-ref=\"S7\"\u003e7\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S8\" data-ref=\"S8\"\u003e8\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003e最后两条命令回答不同的问题。\u003ccode\u003elog\u003c/code\u003e 给出最近一次提交的简短编号和说明，\u003ccode\u003eshow\u003c/code\u003e 直接从这个版本读出菜单。你应看到美式 18 元、拿铁 24 元。请看内容核对结果，每个人生成的编号通常不同。\u003ca class=\"cite\" href=\"#source/S9\" data-ref=\"S9\"\u003e9\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S10\" data-ref=\"S10\"\u003e10\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003e如果价格写对了，却忘了把新的营业时间选进来，提交仍可能成功。下一步要练的正是\u003ca href=\"#read/stage\"\u003e分清已选和未选的改动\u003c/a\u003e。\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e为什么第一份记录常常最难整理\u003c/h4\u003e\u003cp\u003e一个仓库可以同时装下不同用途的文件。菜单与面向店员的说明需要一起更新，放在同一仓库能保留当时的配套关系。临时导出的打印稿可以重新生成，顾客联系方式也不属于菜单项目。先逐个选择要收录的文件。\u003ccode\u003e.gitignore\u003c/code\u003e 能让 Git 忽略指定的未跟踪文件，已经进入跟踪范围的文件不会因此消失，早先提交的内容也会留在历史中。\u003ca class=\"cite\" href=\"#source/S11\" data-ref=\"S11\"\u003e11\u003c/a\u003e\u003c/p\u003e\u003c/section\u003e","id":"start","title":"给菜单留下第一份记录","size":767},{"topics":[{"id":"stage-h1","title":"先预测，再看两次差异"},{"id":"stage-h2","title":"只把确认过的那一行交出去"}],"refs":["S7","S2","S8","S32","S12"],"links":["repair"],"checks":0,"deep":1,"calculators":0,"flows":0,"tables":1,"diagrams":0,"images":[],"summary":"暂存区让你选择下一次要提交的内容。把“燕麦奶加价”暂存后又写了“周末试卖”，即使两句在同一个文件里，直接提交也只会收进前一句。学会比较三份内容，就能在提交前发现遗漏。","body":"\u003ch3 id=\"stage-h1\"\u003e先预测，再看两次差异\u003c/h3\u003e\n\u003cp\u003e店长已确认燕麦奶价格，周末试卖的饮品还在讨论。沿用前章的 \u003ccode\u003emenu.txt\u003c/code\u003e，这一次用两个大于号追加内容，保留原来的两行。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003eprintf \u0026#x27;%s\\n\u0026#x27; \u0026#x27;换燕麦奶加 3 元\u0026#x27; \u0026gt;\u0026gt; menu.txt\ngit add -- menu.txt\nprintf \u0026#x27;%s\\n\u0026#x27; \u0026#x27;周末试卖冷萃 22 元\u0026#x27; \u0026gt;\u0026gt; menu.txt\ngit status --short\ngit diff -- menu.txt\ngit diff --cached -- menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e状态里的 \u003ccode\u003eMM menu.txt\u003c/code\u003e 并非重复显示。正常、无冲突时，第一位描述暂存区相对上次提交的变化，第二位描述工作文件相对暂存区的变化。两边都发生过修改，所以两个位置都有 \u003ccode\u003eM\u003c/code\u003e。\u003ca class=\"cite\" href=\"#source/S7\" data-ref=\"S7\"\u003e7\u003c/a\u003e\u003c/p\u003e\n\u003cdiv class=\"table-wrap\"\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003e想确认什么\u003c/th\u003e\u003cth scope=\"col\"\u003e查看方法\u003c/th\u003e\u003cth scope=\"col\"\u003e本次能看到的新增内容\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003e已经定过稿的版本\u003c/td\u003e\u003ctd\u003e\u003ccode\u003egit show HEAD:menu.txt\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e只有原来的两款饮品\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e写了但还没选入的部分\u003c/td\u003e\u003ctd\u003e\u003ccode\u003egit diff\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e周末试卖冷萃\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e下次普通提交会加什么\u003c/td\u003e\u003ctd\u003e\u003ccode\u003egit diff --cached\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e换燕麦奶加价\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003e\u003ccode\u003egit add\u003c/code\u003e 选中的是执行当时的具体内容。后续保存文件只会更新工作区。理解这一点，就能解释为什么有时 \u003ccode\u003egit diff\u003c/code\u003e 一片空白，接着运行 \u003ccode\u003egit diff --cached\u003c/code\u003e 却看到了很多改动。它们比较的两端不同。\u003ca class=\"cite\" href=\"#source/S2\" data-ref=\"S2\"\u003e2\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S8\" data-ref=\"S8\"\u003e8\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S32\" data-ref=\"S32\"\u003e32\u003c/a\u003e\u003c/p\u003e\n\u003ch3 id=\"stage-h2\"\u003e只把确认过的那一行交出去\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit commit -m \u0026quot;明确换燕麦奶的加价，方便收银核对\u0026quot;\ngit show HEAD:menu.txt\ncat menu.txt\ngit status --short\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eGit 记住了前三行，磁盘文件仍有四行。状态中第二列出现 \u003ccode\u003eM\u003c/code\u003e，说明冷萃那行还在你手里。先留着这行，下一章会把它放进专门的试卖分支。\u003c/p\u003e\n\u003caside class=\"case\"\u003e\u003ch4\u003e练习中多执行了一次 add 怎么办\u003c/h4\u003e\u003cp\u003e若你已按上方步骤完成提交，跳过这段。若提交前误把冷萃也暂存了，先用 \u003ccode\u003egit diff --cached\u003c/code\u003e 确认。此时 \u003ccode\u003egit restore --staged -- menu.txt\u003c/code\u003e 会把这个文件的暂存内容调回当前提交，磁盘上的四行仍在。用编辑器暂时拿掉最后一行，保存后重新执行 \u003ccode\u003egit add -- menu.txt\u003c/code\u003e，再把冷萃写回磁盘。对照上表，确保两份差异分开了再提交。\u003ca class=\"cite\" href=\"#source/S12\" data-ref=\"S12\"\u003e12\u003c/a\u003e\u003c/p\u003e\u003c/aside\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e为什么拆开提交比写长说明更有用\u003c/h4\u003e\u003cp\u003e周末试卖结束后，只有冷萃需要下架。如果加价说明与冷萃一起进入一份提交，整笔撤销就会把仍有效的加价一起拿掉。把它们拆开，日后可以分别查依据、分别评审、分别撤销。划分一次提交的边界时，可以问自己一个问题。将来这两件事会因为同一个理由一起撤销吗？如果不会，值得分开处理。对照\u003ca href=\"#read/repair\"\u003e撤销一次改动的练习\u003c/a\u003e，就能看到这笔整理工作省在哪里。\u003c/p\u003e\u003c/section\u003e","id":"stage","title":"一份文件，两份改动","size":778},{"topics":[{"id":"branch-h1","title":"把草稿变成单独的提案"},{"id":"branch-h2","title":"接收一个可以直接前进的版本"}],"refs":["S13","S3","S14"],"links":["stage"],"checks":0,"deep":1,"calculators":0,"flows":0,"tables":0,"diagrams":0,"images":[],"summary":"分支名指向一份提交。先在新分支上收录冷萃，主菜单仍停在加价那一版。店长同意试卖后，让主分支前进到新版本。对照两个分支各自存下的内容，就能看懂合并改变了什么。","body":"\u003ch3 id=\"branch-h1\"\u003e把草稿变成单独的提案\u003c/h3\u003e\n\u003cp\u003e沿用\u003ca href=\"#read/stage\"\u003e暂存练习\u003c/a\u003e，确认工作文件比已经提交的菜单多出一行冷萃。接下来从当前提交创建 \u003ccode\u003eweekend\u003c/code\u003e 分支并切换过去。在这个例子里，新分支起点与原分支完全相同，未提交的冷萃草稿会跟过来。\u003ca class=\"cite\" href=\"#source/S13\" data-ref=\"S13\"\u003e13\u003c/a\u003e\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit switch -c weekend\ngit diff -- menu.txt\ngit add -- menu.txt\ngit commit -m \u0026quot;周末试卖冷萃，价格定为 22 元\u0026quot;\ngit show main:menu.txt\ngit show weekend:menu.txt\ngit log --oneline --decorate --graph --all\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e两次 \u003ccode\u003eshow\u003c/code\u003e 应相差一行。Git 用 \u003ccode\u003eHEAD\u003c/code\u003e 表示当前检出的位置，平常它指向你当前工作的分支。这里 \u003ccode\u003eHEAD\u003c/code\u003e 跟着 \u003ccode\u003eweekend\u003c/code\u003e，写下新的提交后，\u003ccode\u003eweekend\u003c/code\u003e 前进了，\u003ccode\u003emain\u003c/code\u003e 仍指着上一份提交。\u003ca class=\"cite\" href=\"#source/S3\" data-ref=\"S3\"\u003e3\u003c/a\u003e\u003c/p\u003e\n\u003caside class=\"warn\"\u003e\u003ch4\u003e切换之前先看状态\u003c/h4\u003e\u003cp\u003e分支主要帮你区分已经提交的历史。未提交的修改有时会跟着切换，有时会阻止切换，取决于目标版本是否会覆盖它们。看到 Git 提醒可能丢失修改，先读 \u003ccode\u003egit status\u003c/code\u003e 和两种 \u003ccode\u003ediff\u003c/code\u003e，保留自己需要的内容再继续。\u003ca class=\"cite\" href=\"#source/S13\" data-ref=\"S13\"\u003e13\u003c/a\u003e\u003c/p\u003e\u003c/aside\u003e\n\u003ch3 id=\"branch-h2\"\u003e接收一个可以直接前进的版本\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit switch main\ncat menu.txt\ngit merge --ff-only weekend\ncat menu.txt\ngit branch -v\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e第一次查看时还没有冷萃，第二次就有了。看两个分支名后面的简短编号，它们现在应当一致。由于 \u003ccode\u003emain\u003c/code\u003e 从分开以来没有其他提交，它可以沿现有历史直接前进到 \u003ccode\u003eweekend\u003c/code\u003e。这叫快进合并，不会额外产生一笔合并提交。\u003ca class=\"cite\" href=\"#source/S14\" data-ref=\"S14\"\u003e14\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e快进被拒绝和内容冲突是两回事\u003c/h4\u003e\u003cp\u003e假设店长先在 \u003ccode\u003emain\u003c/code\u003e 上新增了营业时间，同伴在 \u003ccode\u003eweekend\u003c/code\u003e 上新增冷萃。此时两条历史都前进了，\u003ccode\u003e--ff-only\u003c/code\u003e 会停下。即使一个人改菜单、另一个人改营业时间文件，根本没碰同一行，历史依然已经分叉。普通合并可能自动成功。若两人把同一个价格分别改成 20 元和 22 元，Git 还可能需要人决定保留哪一项。前者问历史能不能直达，后者问内容怎么协调。\u003ca class=\"cite\" href=\"#source/S14\" data-ref=\"S14\"\u003e14\u003c/a\u003e\u003c/p\u003e\u003c/section\u003e","id":"branch","title":"一条分支怎样变成正式版","size":613},{"topics":[{"id":"sync-h1","title":"让三份仓库各司其职"},{"id":"sync-h2","title":"同伴加了一行，为什么你看不见"}],"refs":["S4","S15","S16","S17","S18","S9","S19","S20"],"links":["where"],"checks":0,"deep":1,"calculators":0,"flows":0,"tables":0,"diagrams":0,"images":[],"summary":"同伴成功推送后，你眼前的文件仍然可以是旧的。用同一台电脑里的三个目录扮演自己、共享仓库和同伴，亲眼看一次获取和合并之间的间隔。整段演习都不接触 GitHub 账号。","body":"\u003ch3 id=\"sync-h1\"\u003e让三份仓库各司其职\u003c/h3\u003e\n\u003cp\u003e先确认你还在练习用的 \u003ccode\u003ecafe\u003c/code\u003e 里，当前分支为 \u003ccode\u003emain\u003c/code\u003e，菜单已有四行，\u003ccode\u003egit status --short\u003c/code\u003e 没有输出。用 \u003ccode\u003egit remote -v\u003c/code\u003e 查看登记的远程地址，此时也应为空。若出现其他路径或网址，先停下核对仓库。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit init --bare -b main ../counter.git\ngit remote add origin ../counter.git\ngit remote -v\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003ecounter.git\u003c/code\u003e 是专门接收和提供版本的裸仓库，没有给人日常编辑的工作区。\u003ccode\u003eorigin\u003c/code\u003e 只是你为它登记的名字。确认取回和推送地址都指向新建的 \u003ccode\u003e../counter.git\u003c/code\u003e，再运行下段。Git 允许把本机的另一个仓库当成远程端。\u003ca class=\"cite\" href=\"#source/S4\" data-ref=\"S4\"\u003e4\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S15\" data-ref=\"S15\"\u003e15\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S16\" data-ref=\"S16\"\u003e16\u003c/a\u003e\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit push -u origin main\ngit clone -o origin ../counter.git ../partner\ngit -C ../partner config --local user.name \u0026quot;Menu Partner\u0026quot;\ngit -C ../partner config --local user.email \u0026quot;partner@example.invalid\u0026quot;\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e推送让共享仓库的 \u003ccode\u003emain\u003c/code\u003e 收到之前的提交，\u003ccode\u003e-u\u003c/code\u003e 还为本地分支登记以后跟踪的上游。\u003ccode\u003eclone\u003c/code\u003e 让同伴有了可单独编辑的仓库。\u003ccode\u003e-C ../partner\u003c/code\u003e 表示仅让这一条 Git 命令在同伴目录执行，你的终端仍留在 \u003ccode\u003ecafe\u003c/code\u003e。\u003ca class=\"cite\" href=\"#source/S17\" data-ref=\"S17\"\u003e17\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S18\" data-ref=\"S18\"\u003e18\u003c/a\u003e\u003c/p\u003e\n\u003ch3 id=\"sync-h2\"\u003e同伴加了一行，为什么你看不见\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003eprintf \u0026#x27;%s\\n\u0026#x27; \u0026#x27;周日 17 点后停售冷萃\u0026#x27; \u0026gt;\u0026gt; ../partner/menu.txt\ngit -C ../partner add -- menu.txt\ngit -C ../partner commit -m \u0026quot;标明周日冷萃停售时间\u0026quot;\ngit -C ../partner push origin main\ncat menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e同伴的文件现在有五行。检查你的菜单，末行依旧只有试卖价格。接下来先获取更新，再对比两边这次差了什么。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit fetch origin\ngit log --oneline HEAD..origin/main\ngit diff HEAD origin/main -- menu.txt\ncat menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003elog\u003c/code\u003e 应列出同伴刚刚写的那一笔提交，\u003ccode\u003ediff\u003c/code\u003e 会显示周日停售时间。可是 \u003ccode\u003ecat\u003c/code\u003e 仍然读出四行。\u003ccode\u003efetch\u003c/code\u003e 把共享仓库的更新带回来了，你可以审查它，还没必要让它改写正在工作的菜单。\u003ca class=\"cite\" href=\"#source/S9\" data-ref=\"S9\"\u003e9\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S19\" data-ref=\"S19\"\u003e19\u003c/a\u003e\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit merge --ff-only origin/main\ncat menu.txt\ngit status --short --branch\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e看到第五行后，你已经能解释\u003ca href=\"#read/where\"\u003e店长的开场问题\u003c/a\u003e。同伴确实成功推送了，你自己的 \u003ccode\u003emain\u003c/code\u003e 也要接收这份更新，双方才会读到相同的文件。\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e区分三个看似相同的 main\u003c/h4\u003e\u003cp\u003e\u003ccode\u003emain\u003c/code\u003e 是你在本地推动的分支。共享仓库也有自己的 \u003ccode\u003emain\u003c/code\u003e。\u003ccode\u003eorigin/main\u003c/code\u003e 是你本机记下的远程跟踪分支，反映最近同步到的状态。如果同伴刚推送而你还没获取，本地显示“与上游一致”也可能是旧消息。\u003ccode\u003egit pull\u003c/code\u003e 将获取与整合串起来，整合方式受参数和配置影响。担心同伴改到了同一处时，把两步拆开更容易查清情况。\u003ca class=\"cite\" href=\"#source/S15\" data-ref=\"S15\"\u003e15\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S19\" data-ref=\"S19\"\u003e19\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S20\" data-ref=\"S20\"\u003e20\u003c/a\u003e\u003c/p\u003e\u003c/section\u003e","id":"sync","title":"模拟两个人同步菜单","size":739},{"topics":[{"id":"review-h1","title":"先把需求写到可以验收"},{"id":"review-h2","title":"让评审者看到你实际改了什么"}],"refs":["S21","S22","S23","S24","S25"],"links":["sync"],"checks":0,"deep":1,"calculators":0,"flows":1,"tables":1,"diagrams":0,"images":[],"summary":"当同伴需要先看改动再决定是否接受，可以在 GitHub 上用拉取请求集中展示理由、文件差异和检查结果。先看目标分支，再看改动分支，最后对着验收条件逐项核对。","body":"\u003ch3 id=\"review-h1\"\u003e先把需求写到可以验收\u003c/h3\u003e\n\u003cp\u003e下面转到一个假设的 GitHub 团队场景。\u003ca href=\"#read/sync\"\u003e同步演习\u003c/a\u003e的练习仓库仍留在电脑上，无需上传。假定店员反馈“顾客周日傍晚仍然点了冷萃”。你可以在 Issue 里记录问题，附上菜单现状和验收条件。这样即便团队最终采用另一种改法，大家仍然知道要解决什么。\u003ca class=\"cite\" href=\"#source/S21\" data-ref=\"S21\"\u003e21\u003c/a\u003e\u003c/p\u003e\n\u003cdiv class=\"table-wrap\"\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003e记录项\u003c/th\u003e\u003cth scope=\"col\"\u003e含糊的写法\u003c/th\u003e\u003cth scope=\"col\"\u003e方便同伴验证的写法\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003e现象\u003c/td\u003e\u003ctd\u003e菜单有问题\u003c/td\u003e\u003ctd\u003e周日 17 点后仍有人点冷萃\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e预期\u003c/td\u003e\u003ctd\u003e改清楚\u003c/td\u003e\u003ctd\u003e顾客选饮品时能看到冷萃的停售时间\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e范围\u003c/td\u003e\u003ctd\u003e优化菜单\u003c/td\u003e\u003ctd\u003e同步检查纸质版和手机菜单，其他价格保持原样\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003ch3 id=\"review-h2\"\u003e让评审者看到你实际改了什么\u003c/h3\u003e\n\u003cp\u003e在真实团队仓库里，一种常见做法是从最新的主分支创建 \u003ccode\u003ecold-brew-hours\u003c/code\u003e，在这条分支提交并推送修改，再发起 Pull Request，简称 PR。创建时把准备接收变化的 \u003ccode\u003emain\u003c/code\u003e 选为 base，把带有新改动的 \u003ccode\u003ecold-brew-hours\u003c/code\u003e 选为 compare。若目标选反，页面展示的差异和计划改变的分支都会偏离你的意图。\u003ca class=\"cite\" href=\"#source/S22\" data-ref=\"S22\"\u003e22\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S23\" data-ref=\"S23\"\u003e23\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"diagram\"\u003e\u003ch4\u003e评审一份提案\u003c/h4\u003e\u003col class=\"flow\"\u003e\u003cli\u003e\u003cb\u003e看理由\u003c/b\u003e\u003cspan\u003eConversation 里核对投诉与目标\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e读差异\u003c/b\u003e\u003cspan\u003eFiles changed 里查出每一处增删\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e查结果\u003c/b\u003e\u003cspan\u003eChecks 里看配置过的自动检查\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cb\u003e做决定\u003c/b\u003e\u003cspan\u003e留意见、要求修改或按规则合并\u003c/span\u003e\u003c/li\u003e\u003c/ol\u003e\u003c/section\u003e\n\u003cp\u003e假如自动检查只验证了价格格式，它能发现“价格缺单位”，却未必发现“纸质版写周六，手机端写周日”。读完变更后亲自按订单场景走一次，往往能补足这些遗漏。提案需要返工时，向同一来源分支追加提交，原有 PR 就能继续评审。\u003ca class=\"cite\" href=\"#source/S23\" data-ref=\"S23\"\u003e23\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S24\" data-ref=\"S24\"\u003e24\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e为什么合并后搜不到原来的提交编号\u003c/h4\u003e\u003cp\u003eGitHub 的仓库可允许不同合并方式。普通合并可以保留分支上的提交并增加合并记录。压缩合并会把分散的修改整理成一个新提交。变基合并则逐个重新记录提交，产生新的编号。若同伴说“已经合入”，先读 PR 的合并记录，再查看目标分支上的菜单。只搜你原来的编号，在后两种情况下可能找不到。\u003ca class=\"cite\" href=\"#source/S25\" data-ref=\"S25\"\u003e25\u003c/a\u003e\u003c/p\u003e\u003c/section\u003e","id":"review","title":"从改菜单到发起评审","size":664},{"topics":[{"id":"repair-h1","title":"看状态，再选动作"},{"id":"repair-h2","title":"演示一次可追溯的撤销"}],"refs":["S9","S15","S26","S10"],"links":["branch","stage"],"checks":0,"deep":1,"calculators":0,"flows":0,"tables":1,"diagrams":0,"images":[],"summary":"撤掉暂存、纠正已提交的价格、处理推送拒绝，分别发生在不同的位置。先查当前分支、磁盘改动、已暂存内容和提交历史。若错误已经共享，补一笔清楚的修正通常更容易向同伴交代。","body":"\u003ch3 id=\"repair-h1\"\u003e看状态，再选动作\u003c/h3\u003e\n\u003cdiv class=\"table-wrap\"\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003e你遇到的现象\u003c/th\u003e\u003cth scope=\"col\"\u003e第一件要查的事\u003c/th\u003e\u003cth scope=\"col\"\u003e下一步判断\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003e文件刚写完，差异却是空白\u003c/td\u003e\u003ctd\u003e用 \u003ccode\u003egit status --short\u003c/code\u003e 查有无 \u003ccode\u003e??\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e新文件可能尚未跟踪，也可能已经暂存\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e选错了文件，尚未提交\u003c/td\u003e\u003ctd\u003e用 \u003ccode\u003egit diff --cached\u003c/code\u003e 查内容\u003c/td\u003e\u003ctd\u003e已有提交时只取消该文件的暂存，保留工作文件\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e记得提交过，当前菜单却没变\u003c/td\u003e\u003ctd\u003e用 \u003ccode\u003egit log --all --decorate --oneline\u003c/code\u003e 查分支\u003c/td\u003e\u003ctd\u003e看提交是否留在另一条分支，别急着再写一遍\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e推送因远端领先而被拒绝\u003c/td\u003e\u003ctd\u003e获取远端状态，比较两边各自独有的提交\u003c/td\u003e\u003ctd\u003e查清同伴新增了什么，再按团队方式整合\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003e最后一种情况可以在获取之后分别看 \u003ccode\u003eHEAD..origin/main\u003c/code\u003e 和 \u003ccode\u003eorigin/main..HEAD\u003c/code\u003e。两个点右边的分支提供候选提交，左边排除已经包含的历史。若两个方向都有结果，双方都推进了。此时要保留彼此的工作，回到\u003ca href=\"#read/branch\"\u003e快进与分叉\u003c/a\u003e检查条件。\u003ca class=\"cite\" href=\"#source/S9\" data-ref=\"S9\"\u003e9\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S15\" data-ref=\"S15\"\u003e15\u003c/a\u003e\u003c/p\u003e\n\u003ch3 id=\"repair-h2\"\u003e演示一次可追溯的撤销\u003c/h3\u003e\n\u003cp\u003e回到上文的 \u003ccode\u003ecafe\u003c/code\u003e。请先确认 \u003ccode\u003egit status --short\u003c/code\u003e 为空，\u003ccode\u003egit log -1 --oneline\u003c/code\u003e 显示“标明周日冷萃停售时间”，然后才运行下一段。这次我们故意添加一条与 22 元矛盾的价格，只在本地提交。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003eprintf \u0026#x27;%s\\n\u0026#x27; \u0026#x27;冷萃特价 12 元\u0026#x27; \u0026gt;\u0026gt; menu.txt\ngit add -- menu.txt\ngit commit -m \u0026quot;练习用，误加未获批准的特价\u0026quot;\ngit log -1 --oneline\ngit show HEAD:menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003cstrong\u003e确认最后一笔是你刚才的练习错误。\u003c/strong\u003e 若提交失败或最后一笔写的是其他内容，就不要继续。核对通过后，让 Git 新增一次方向相反的改动。\u003ca class=\"cite\" href=\"#source/S26\" data-ref=\"S26\"\u003e26\u003c/a\u003e\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egit revert --no-edit HEAD\ngit log -3 --oneline\ngit diff HEAD~2 HEAD -- menu.txt\ncat menu.txt\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e历史里先后留下误加和撤销两笔记录。\u003ccode\u003eHEAD~2\u003c/code\u003e 从当前位置顺着第一条父提交关系回退两步，两版菜单相同，所以这次 \u003ccode\u003ediff\u003c/code\u003e 不应输出内容。再次查看文件，菜单仍有周日停售提醒，练习用特价已经消失。演习到这里结束，两笔新提交都只存在于你的 \u003ccode\u003ecafe\u003c/code\u003e。\u003ca class=\"cite\" href=\"#source/S10\" data-ref=\"S10\"\u003e10\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S26\" data-ref=\"S26\"\u003e26\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e撤销的边界\u003c/h4\u003e\u003cp\u003e如果误加特价的提交同时改对了营业时间，整笔反向操作会把后者也带走。这时直接编辑并提交一次针对价格的修正更清楚。若错误涉及私密内容，后续撤销也不会抹掉原始记录。不要继续传播仓库，先按团队流程处理。回想\u003ca href=\"#read/stage\"\u003e暂存时如何拆分修改\u003c/a\u003e，一次只收录一个决定，能让未来的纠正范围更小。\u003c/p\u003e\u003c/section\u003e","id":"repair","title":"出错时，先找对那一层","size":753},{"topics":[{"id":"reuse-h1","title":"用五分钟决定下一步"},{"id":"reuse-h2","title":"公开可见和允许分发要分别查"},{"id":"reuse-h3","title":"收藏项目时，顺手留下这份记录"}],"refs":["S27","S18","S28","S29","S30","S31"],"links":["review"],"checks":5,"deep":1,"calculators":0,"flows":0,"tables":1,"diagrams":0,"images":[],"summary":"看到一个值得收藏的 GitHub 项目，先弄清自己要阅读源码、运行某个版本、修改项目，还是对外分发。不同目标决定你要找的是说明、发行包、带历史的仓库副本，还是明确的许可条款。","body":"\u003ch3 id=\"reuse-h1\"\u003e用五分钟决定下一步\u003c/h3\u003e\n\u003cp\u003e先读 README 的用途、适用环境和最小示例。假设项目号称“把文本菜单转换成打印版”。检查示例里的输入格式、输出格式和依赖，再挑一条你真正关心的需求，例如中文饮品名能否正常换行。找不到相应证据，就把它列为待验证项。收藏量不能回答这个问题。\u003ca class=\"cite\" href=\"#source/S27\" data-ref=\"S27\"\u003e27\u003c/a\u003e\u003c/p\u003e\n\u003cdiv class=\"table-wrap\"\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003e你的目标\u003c/th\u003e\u003cth scope=\"col\"\u003e优先入口\u003c/th\u003e\u003cth scope=\"col\"\u003e得到什么\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003e只读某个版本的源码\u003c/td\u003e\u003ctd\u003eDownload ZIP\u003c/td\u003e\u003ctd\u003e一份快照，不含完整历史\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e想知道某行为什么这样写\u003c/td\u003e\u003ctd\u003eClone\u003c/td\u003e\u003ctd\u003e默认常规克隆能在本地查看项目历史\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e想使用作者发布的成品\u003c/td\u003e\u003ctd\u003eReleases\u003c/td\u003e\u003ctd\u003e版本说明和作者可能附上的发行文件\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd\u003e想向无写权限的项目贡献\u003c/td\u003e\u003ctd\u003eFork 后建分支\u003c/td\u003e\u003ctd\u003e在权限允许时有一份独立托管的副本，可向原项目提案\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003e下载源码压缩包后找不到版本历史很正常。发布页里的源码包也可能需要自行构建。要复现一次测试结果，记下你检查的具体提交编号。分支名会前进，标签有时也能移动。记录版本比只收藏首页更可靠。\u003ca class=\"cite\" href=\"#source/S18\" data-ref=\"S18\"\u003e18\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S28\" data-ref=\"S28\"\u003e28\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S29\" data-ref=\"S29\"\u003e29\u003c/a\u003e\u003ca class=\"cite\" href=\"#source/S30\" data-ref=\"S30\"\u003e30\u003c/a\u003e\u003c/p\u003e\n\u003ch3 id=\"reuse-h2\"\u003e公开可见和允许分发要分别查\u003c/h3\u003e\n\u003cp\u003e假如你准备把菜单工具改名后交给客户，先找项目的 LICENSE，查看你准备使用的版本究竟允许哪些用途、要求保留哪些声明。样例照片、字体和附带的第三方组件还可能适用其他条款。如果没有找到明确授权，先把复制、修改后分发等用途记作待确认，向权利人核实。具体项目有争议时应另行寻求专业意见。\u003ca class=\"cite\" href=\"#source/S31\" data-ref=\"S31\"\u003e31\u003c/a\u003e\u003c/p\u003e\n\u003csection class=\"deep\"\u003e\u003ch4\u003e给作者一条值得处理的反馈\u003c/h4\u003e\u003cp\u003e把测试压缩到能复现问题的最小输入。假设中文菜单里只有“周末限定燕麦拿铁”这一行被截断，报告时写清项目版本、操作环境、预期换行和实际截断位置，附上只含虚构商品的样例。若知道如何修复，可以按项目的贡献指南把改动整理成\u003ca href=\"#read/review\"\u003e一份可评审的提案\u003c/a\u003e。先留下能让第二个人看到相同现象的证据，维护者才能判断修复是否有效。\u003c/p\u003e\u003c/section\u003e\n\u003ch3 id=\"reuse-h3\"\u003e收藏项目时，顺手留下这份记录\u003c/h3\u003e\n\u003cdiv class=\"tasks\"\u003e\u003clabel class=\"check\"\u003e\u003cinput type=\"checkbox\" data-task=\"reuse-11d4ecb252fbeca6-1\"\u003e\u003cspan\u003e写下一句话说明它能替我解决哪个问题。\u003c/span\u003e\u003c/label\u003e\u003clabel class=\"check\"\u003e\u003cinput type=\"checkbox\" data-task=\"reuse-2d61a6f133163bf9-1\"\u003e\u003cspan\u003e记下仓库地址、查看日期和测试过的版本或提交编号。\u003c/span\u003e\u003c/label\u003e\u003clabel class=\"check\"\u003e\u003cinput type=\"checkbox\" data-task=\"reuse-836482bda85a84c2-1\"\u003e\u003cspan\u003e找到适配我设备和系统的说明，标记尚未验证的条件。\u003c/span\u003e\u003c/label\u003e\u003clabel class=\"check\"\u003e\u003cinput type=\"checkbox\" data-task=\"reuse-c1a793f9a2275d23-1\"\u003e\u003cspan\u003e区分我准备直接使用的发行文件和需要自行构建的源码。\u003c/span\u003e\u003c/label\u003e\u003clabel class=\"check\"\u003e\u003cinput type=\"checkbox\" data-task=\"reuse-c68a02669bda36fd-1\"\u003e\u003cspan\u003e若要对外复用，记录许可文件位置、适用范围和待确认的第三方材料。\u003c/span\u003e\u003c/label\u003e\u003c/div\u003e","id":"reuse","title":"读懂一个陌生的公开项目","size":807}],"sources":[{"id":"S1","title":"Git 与 GitHub 的分工","publisher":"GitHub Docs","url":"https://docs.github.com/en/get-started/start-your-journey/what-is-github","checked":"2026-12-26"},{"id":"S2","title":"版本快照和三种状态","publisher":"Pro Git","url":"https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F","checked":"2026-12-26"},{"id":"S3","title":"分支与提交之间的关系","publisher":"Pro Git","url":"https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell","checked":"2026-12-26"},{"id":"S4","title":"git init 的初始分支与裸仓库","publisher":"Git","url":"https://git-scm.com/docs/git-init/2.28.0","checked":"2026-12-26"},{"id":"S5","title":"git config 的作用域与署名","publisher":"Git","url":"https://git-scm.com/docs/git-config","checked":"2026-12-26"},{"id":"S6","title":"git rev-parse 的工作区根目录","publisher":"Git","url":"https://git-scm.com/docs/git-rev-parse","checked":"2026-12-26"},{"id":"S7","title":"git status 的双列简短格式","publisher":"Git","url":"https://git-scm.com/docs/git-status","checked":"2026-12-26"},{"id":"S8","title":"git diff 的比较范围","publisher":"Git","url":"https://git-scm.com/docs/git-diff","checked":"2026-12-26"},{"id":"S9","title":"git log 的历史范围","publisher":"Git","url":"https://git-scm.com/docs/git-log","checked":"2026-12-26"},{"id":"S10","title":"指定提交、父提交与路径的语法","publisher":"Git","url":"https://git-scm.com/docs/gitrevisions","checked":"2026-12-26"},{"id":"S11","title":"忽略规则对已跟踪文件的影响","publisher":"Git","url":"https://git-scm.com/docs/gitignore","checked":"2026-12-26"},{"id":"S12","title":"git restore 的暂存目标","publisher":"Git","url":"https://git-scm.com/docs/git-restore","checked":"2026-12-26"},{"id":"S13","title":"git switch 与本地改动","publisher":"Git","url":"https://git-scm.com/docs/git-switch","checked":"2026-12-26"},{"id":"S14","title":"git merge 的快进条件","publisher":"Git","url":"https://git-scm.com/docs/git-merge","checked":"2026-12-26"},{"id":"S15","title":"本地和远程仓库的协作","publisher":"Pro Git","url":"https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes","checked":"2026-12-26"},{"id":"S16","title":"git remote 的名称与地址","publisher":"Git","url":"https://git-scm.com/docs/git-remote","checked":"2026-12-26"},{"id":"S17","title":"git push 与上游关系","publisher":"Git","url":"https://git-scm.com/docs/git-push","checked":"2026-12-26"},{"id":"S18","title":"git clone 的默认行为与可选参数","publisher":"Git","url":"https://git-scm.com/docs/git-clone","checked":"2026-12-26"},{"id":"S19","title":"git fetch 与远程跟踪分支","publisher":"Git","url":"https://git-scm.com/docs/git-fetch","checked":"2026-12-26"},{"id":"S20","title":"git pull 的获取与整合步骤","publisher":"Git","url":"https://git-scm.com/docs/git-pull","checked":"2026-12-26"},{"id":"S21","title":"用 Issue 记录和跟踪任务","publisher":"GitHub Docs","url":"https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues","checked":"2026-12-26"},{"id":"S22","title":"GitHub 的分支协作流程","publisher":"GitHub Docs","url":"https://docs.github.com/en/get-started/using-github/github-flow","checked":"2026-12-26"},{"id":"S23","title":"选择目标分支与提案分支","publisher":"GitHub Docs","url":"https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request","checked":"2026-12-26"},{"id":"S24","title":"PR 的变更、检查与讨论","publisher":"GitHub Docs","url":"https://docs.github.com/en/pull-requests/reference/pull-requests","checked":"2026-12-26"},{"id":"S25","title":"GitHub 的三种合并方法","publisher":"GitHub Docs","url":"https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github","checked":"2026-12-26"},{"id":"S26","title":"git revert 的反向提交","publisher":"Git","url":"https://git-scm.com/docs/git-revert","checked":"2026-12-26"},{"id":"S27","title":"README 的用途","publisher":"GitHub Docs","url":"https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes","checked":"2026-12-26"},{"id":"S28","title":"源码快照与归档版本的稳定性","publisher":"GitHub Docs","url":"https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives","checked":"2026-12-26"},{"id":"S29","title":"发行版本与标签","publisher":"GitHub Docs","url":"https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases","checked":"2026-12-26"},{"id":"S30","title":"Fork 与上游仓库的关系","publisher":"GitHub Docs","url":"https://docs.github.com/en/pull-requests/reference/forks","checked":"2026-12-26"},{"id":"S31","title":"公开仓库的许可与用途","publisher":"GitHub Docs","url":"https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository","checked":"2026-12-26"},{"id":"S32","title":"同一文件中的已暂存和未暂存改动","publisher":"Pro Git","url":"https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository","checked":"2026-12-26"}],"terms":[{"name":"Git","meaning":"在本地记录项目版本、比较差异和整合历史的工具。","chapter":"where"},{"name":"GitHub","meaning":"托管 Git 仓库并提供在线协作能力的平台。","chapter":"where"},{"name":"仓库 Repository","meaning":"保存项目历史和引用等信息的地方，普通仓库通常配有工作区。","chapter":"start"},{"name":"工作区 Working tree","meaning":"当前检出并可以直接编辑的那批项目文件。","chapter":"start"},{"name":"提交 Commit","meaning":"带有作者、说明、历史关系和项目快照引用的一条记录。","chapter":"start"},{"name":"暂存区 Index","meaning":"下一份普通提交准备采用的内容集合。","chapter":"stage"},{"name":"差异 Diff","meaning":"两种指定状态之间具体增加、删除或修改了什么。","chapter":"stage"},{"name":"分支 Branch","meaning":"指向某次提交、可以随工作推进而移动的名字。","chapter":"branch"},{"name":"HEAD","meaning":"标识当前检出位置，通常指向正在工作的分支。","chapter":"branch"},{"name":"快进 Fast-forward","meaning":"沿已有历史向前移动分支，无需额外生成合并提交。","chapter":"branch"},{"name":"远程仓库 Remote","meaning":"可供当前仓库交换版本的另一个仓库，也可以在本机。","chapter":"sync"},{"name":"裸仓库 Bare repository","meaning":"只有版本管理所需数据、没有日常编辑工作区的仓库。","chapter":"sync"},{"name":"origin","meaning":"常见的远程仓库别名，具体地址由本地配置确定。","chapter":"sync"},{"name":"推送 Push","meaning":"把本地提交发送给另一仓库并请求更新指定引用。","chapter":"sync"},{"name":"获取 Fetch","meaning":"获取远端记录并依照配置更新本地保存的远端状态。","chapter":"sync"},{"name":"拉取 Pull","meaning":"获取更新并尝试整合进当前分支。","chapter":"sync"},{"name":"Issue","meaning":"用于描述、讨论和跟踪问题或计划的条目。","chapter":"review"},{"name":"拉取请求 Pull Request","meaning":"邀请他人审查一组改动并考虑合入目标分支的提案。","chapter":"review"},{"name":"撤销提交 Revert","meaning":"以新增提交的方式抵消某次已有提交的改动。","chapter":"repair"},{"name":"克隆 Clone","meaning":"把已有仓库复制成一份可在本地使用的仓库。","chapter":"reuse"},{"name":"派生仓库 Fork","meaning":"与上游保有关联、具有独立设置和权限的仓库副本。","chapter":"reuse"},{"name":"发行版 Release","meaning":"围绕某个版本标签整理的发布记录，可附带构建好的成品。","chapter":"reuse"},{"name":"许可证 License","meaning":"说明哪些使用方式获得授权，以及需要满足哪些条件的文件。","chapter":"reuse"}],"groups":[["本地版本","where"],["分支与协作","branch"],["排错与开源","repair"]],"cover":"branches","kind":"learn","audience":"零基础读者与初次参与协作的团队成员","scope":"以虚构菜单演示版本管理。实操使用 macOS 或 Linux、Git 2.28 及以上版本，不联网。GitHub 评审为情景示例。","stats":{"size":5947,"checks":5,"deep":8,"calculators":0,"flows":2,"tables":5,"diagrams":0,"images":0,"topics":17,"chapters":8,"terms":23,"sources":32},"version":"0.3.0","manuscript":"# Git 与 GitHub\n\n从一张咖啡馆菜单学会保存版本、对照改动、与同伴合并提案，最后判断一个公开项目能否拿来用。\n\n\u003c!-- km {\"id\":\"git-github\",\"kind\":\"learn\",\"cover\":\"branches\",\"audience\":\"零基础读者与初次参与协作的团队成员\",\"groups\":[[\"本地版本\",\"where\"],[\"分支与协作\",\"branch\"],[\"排错与开源\",\"repair\"]],\"scope\":\"以虚构菜单演示版本管理。实操使用 macOS 或 Linux、Git 2.28 及以上版本，不联网。GitHub 评审为情景示例。\"} --\u003e\n\n## 保存后，谁看得见 {#where}\n\n一份菜单可以有四种状态。你保存了文件，Git 记录了版本，团队仓库收到了版本，同伴把版本合进了自己的工作区。四件事各有证据。先判断哪一步已经发生，就知道下一步该查什么。\n\n### 一条消息里的三个问题\n\n周五下午，店长发来消息，“燕麦奶加价我已经改过了，你那边怎么还是旧菜单？”你在共享群里翻了半天，找到了三个文件，名字分别叫“终稿”“终稿新”和“打印用”。文件名没有告诉你，哪份保留了同事昨天改过的营业时间。\n\n换一种管理方式。把菜单、营业时间和说明放在一个项目里，每次定稿时，记下当时项目里有哪些文件、内容是什么、这次为何要改。Git 负责在自己的电脑里保存这样的版本记录，还能比较两次记录、合并不同人的工作。GitHub 可以在网上托管 Git 仓库，提供讨论、评审和自动检查等协作工具。[S1][S2]\n\n:::flow 从你手里到同伴手里\n保存 | 编辑器把改动写入本地文件\n提交 | Git 把选好的内容记进本地历史\n推送 | 团队仓库接受指定分支的更新\n接收 | 同伴获取这次更新并整合到自己的分支\n:::\n\n这条路线描述的是直接共享一个分支的简化情形。团队若要求[先评审再合并](#review)，推送通常只把提案送到另一条分支，还要等它合入正式版。这个区别能解释为什么 GitHub 已经显示新提交，店长却依然看不到新菜单。\n\n### 接到“没看到”时要问什么\n\n| 问题 | 最有用的证据 | 证据的边界 |\n| --- | --- | --- |\n| 我到底存下了什么 | 在编辑器里重新打开磁盘文件 | 只知道工作文件的内容 |\n| 哪个版本收进了加价说明 | 对照提交编号与当时的菜单 | 能定位本地记录，尚不知团队是否接收 |\n| 大家看的是同一份吗 | 对照仓库、分支和具体提交 | 同名分支可以停在不同的版本 |\n\n如果 GitHub 暂时打不开，你仍能在已有的本地仓库里提交、比较和阅读已有历史。若只在电脑上保存过，换一台电脑登录 GitHub 也不会凭空找回文件。一台断网的电脑最多能完成流程图里的哪一步？通常能完成前两步。如果共享仓库也在本机，甚至连推送都能做，[双人同步演习](#sync)会展示这个例外。[S2][S15]\n\n:::deep 同一个菜单为什么能有两个版本号\nGit 可以让两次提交引用相同的文件内容。一次提交还记录了作者、时间、说明和指向先前提交的关系。假如有人先把加价改错，随后又改回，最终菜单和最初菜单可以逐字相同，历史里却多了两次决定。想知道今天能否打印，只比较成品内容就行。想解释收银台昨天为何算错钱，就必须查它经过了哪些版本。[S3]\n:::\n\n## 给菜单留下第一份记录 {#start}\n\n把演习放在新目录里，先确认操作位置，再创建一个仓库。第一次提交后，用 Git 读出刚保存的菜单。做到这一步，你已经拥有一份可追溯的本地记录，无需注册账号或连接网络。\n\n### 先把实验和日常工作隔开\n\n实操段落使用 Git 2.28 或更新版本，以及 macOS 或 Linux 的 Bash、Zsh。先在可写、独立于其他项目的文件夹打开终端。仅在这个窗口中按顺序做一次。遇到报错，先停下来核对目录和上一步的输出。若进入了分页阅读画面，按 `q` 退出。\n\n```bash\ngit --version\nlab=$(mktemp -d ./menu-lab.XXXXXXXX) \u0026\u0026 cd \"$lab\" \u0026\u0026 mkdir cafe \u0026\u0026 cd cafe\npwd\n```\n\n检查最后一行，路径应该以 `menu-lab.` 加一段随机字符、再接 `/cafe` 结尾。记下完整路径，稍后另开窗口时可以据此回来。以下步骤只在这个新建的 `cafe` 里继续。\n\n```bash\ngit init -b main\ngit config --local user.name \"Menu Learner\"\ngit config --local user.email \"learner@example.invalid\"\ngit rev-parse --show-toplevel\n```\n\n`git init` 创建仓库的管理目录 `.git`，`-b main` 指定首个分支名。最后一行输出仓库根目录，应指向刚才的 `cafe`。两条 `--local` 命令把练习用署名写到这个仓库，其他项目的设置保持原样。提交署名回答谁写下了记录，登录和仓库权限另行管理。[S4][S5][S6]\n\n### 从一份普通文件到可以点名的版本\n\n```bash\nprintf '%s\\n' '美式 18 元' '拿铁 24 元' \u003e menu.txt\ngit status --short\ngit add -- menu.txt\ngit diff --cached\ngit commit -m \"记录开店首日的两款饮品和价格\"\ngit log -1 --oneline\ngit show HEAD:menu.txt\n```\n\n第一次看状态时，`?? menu.txt` 表示这个新文件还没有进入跟踪范围。执行 `add` 后，`diff --cached` 应显示两行带加号的饮品记录。第一次提交之前没有旧版本可比较，这时它会列出所有已暂存的内容。[S7][S8]\n\n最后两条命令回答不同的问题。`log` 给出最近一次提交的简短编号和说明，`show` 直接从这个版本读出菜单。你应看到美式 18 元、拿铁 24 元。请看内容核对结果，每个人生成的编号通常不同。[S9][S10]\n\n如果价格写对了，却忘了把新的营业时间选进来，提交仍可能成功。下一步要练的正是[分清已选和未选的改动](#stage)。\n\n:::deep 为什么第一份记录常常最难整理\n一个仓库可以同时装下不同用途的文件。菜单与面向店员的说明需要一起更新，放在同一仓库能保留当时的配套关系。临时导出的打印稿可以重新生成，顾客联系方式也不属于菜单项目。先逐个选择要收录的文件。`.gitignore` 能让 Git 忽略指定的未跟踪文件，已经进入跟踪范围的文件不会因此消失，早先提交的内容也会留在历史中。[S11]\n:::\n\n## 一份文件，两份改动 {#stage}\n\n暂存区让你选择下一次要提交的内容。把“燕麦奶加价”暂存后又写了“周末试卖”，即使两句在同一个文件里，直接提交也只会收进前一句。学会比较三份内容，就能在提交前发现遗漏。\n\n### 先预测，再看两次差异\n\n店长已确认燕麦奶价格，周末试卖的饮品还在讨论。沿用前章的 `menu.txt`，这一次用两个大于号追加内容，保留原来的两行。\n\n```bash\nprintf '%s\\n' '换燕麦奶加 3 元' \u003e\u003e menu.txt\ngit add -- menu.txt\nprintf '%s\\n' '周末试卖冷萃 22 元' \u003e\u003e menu.txt\ngit status --short\ngit diff -- menu.txt\ngit diff --cached -- menu.txt\n```\n\n状态里的 `MM menu.txt` 并非重复显示。正常、无冲突时，第一位描述暂存区相对上次提交的变化，第二位描述工作文件相对暂存区的变化。两边都发生过修改，所以两个位置都有 `M`。[S7]\n\n| 想确认什么 | 查看方法 | 本次能看到的新增内容 |\n| --- | --- | --- |\n| 已经定过稿的版本 | `git show HEAD:menu.txt` | 只有原来的两款饮品 |\n| 写了但还没选入的部分 | `git diff` | 周末试卖冷萃 |\n| 下次普通提交会加什么 | `git diff --cached` | 换燕麦奶加价 |\n\n`git add` 选中的是执行当时的具体内容。后续保存文件只会更新工作区。理解这一点，就能解释为什么有时 `git diff` 一片空白，接着运行 `git diff --cached` 却看到了很多改动。它们比较的两端不同。[S2][S8][S32]\n\n### 只把确认过的那一行交出去\n\n```bash\ngit commit -m \"明确换燕麦奶的加价，方便收银核对\"\ngit show HEAD:menu.txt\ncat menu.txt\ngit status --short\n```\n\nGit 记住了前三行，磁盘文件仍有四行。状态中第二列出现 `M`，说明冷萃那行还在你手里。先留着这行，下一章会把它放进专门的试卖分支。\n\n:::case 练习中多执行了一次 add 怎么办\n若你已按上方步骤完成提交，跳过这段。若提交前误把冷萃也暂存了，先用 `git diff --cached` 确认。此时 `git restore --staged -- menu.txt` 会把这个文件的暂存内容调回当前提交，磁盘上的四行仍在。用编辑器暂时拿掉最后一行，保存后重新执行 `git add -- menu.txt`，再把冷萃写回磁盘。对照上表，确保两份差异分开了再提交。[S12]\n:::\n\n:::deep 为什么拆开提交比写长说明更有用\n周末试卖结束后，只有冷萃需要下架。如果加价说明与冷萃一起进入一份提交，整笔撤销就会把仍有效的加价一起拿掉。把它们拆开，日后可以分别查依据、分别评审、分别撤销。划分一次提交的边界时，可以问自己一个问题。将来这两件事会因为同一个理由一起撤销吗？如果不会，值得分开处理。对照[撤销一次改动的练习](#repair)，就能看到这笔整理工作省在哪里。\n:::\n\n## 一条分支怎样变成正式版 {#branch}\n\n分支名指向一份提交。先在新分支上收录冷萃，主菜单仍停在加价那一版。店长同意试卖后，让主分支前进到新版本。对照两个分支各自存下的内容，就能看懂合并改变了什么。\n\n### 把草稿变成单独的提案\n\n沿用[暂存练习](#stage)，确认工作文件比已经提交的菜单多出一行冷萃。接下来从当前提交创建 `weekend` 分支并切换过去。在这个例子里，新分支起点与原分支完全相同，未提交的冷萃草稿会跟过来。[S13]\n\n```bash\ngit switch -c weekend\ngit diff -- menu.txt\ngit add -- menu.txt\ngit commit -m \"周末试卖冷萃，价格定为 22 元\"\ngit show main:menu.txt\ngit show weekend:menu.txt\ngit log --oneline --decorate --graph --all\n```\n\n两次 `show` 应相差一行。Git 用 `HEAD` 表示当前检出的位置，平常它指向你当前工作的分支。这里 `HEAD` 跟着 `weekend`，写下新的提交后，`weekend` 前进了，`main` 仍指着上一份提交。[S3]\n\n:::warn 切换之前先看状态\n分支主要帮你区分已经提交的历史。未提交的修改有时会跟着切换，有时会阻止切换，取决于目标版本是否会覆盖它们。看到 Git 提醒可能丢失修改，先读 `git status` 和两种 `diff`，保留自己需要的内容再继续。[S13]\n:::\n\n### 接收一个可以直接前进的版本\n\n```bash\ngit switch main\ncat menu.txt\ngit merge --ff-only weekend\ncat menu.txt\ngit branch -v\n```\n\n第一次查看时还没有冷萃，第二次就有了。看两个分支名后面的简短编号，它们现在应当一致。由于 `main` 从分开以来没有其他提交，它可以沿现有历史直接前进到 `weekend`。这叫快进合并，不会额外产生一笔合并提交。[S14]\n\n:::deep 快进被拒绝和内容冲突是两回事\n假设店长先在 `main` 上新增了营业时间，同伴在 `weekend` 上新增冷萃。此时两条历史都前进了，`--ff-only` 会停下。即使一个人改菜单、另一个人改营业时间文件，根本没碰同一行，历史依然已经分叉。普通合并可能自动成功。若两人把同一个价格分别改成 20 元和 22 元，Git 还可能需要人决定保留哪一项。前者问历史能不能直达，后者问内容怎么协调。[S14]\n:::\n\n## 模拟两个人同步菜单 {#sync}\n\n同伴成功推送后，你眼前的文件仍然可以是旧的。用同一台电脑里的三个目录扮演自己、共享仓库和同伴，亲眼看一次获取和合并之间的间隔。整段演习都不接触 GitHub 账号。\n\n### 让三份仓库各司其职\n\n先确认你还在练习用的 `cafe` 里，当前分支为 `main`，菜单已有四行，`git status --short` 没有输出。用 `git remote -v` 查看登记的远程地址，此时也应为空。若出现其他路径或网址，先停下核对仓库。\n\n```bash\ngit init --bare -b main ../counter.git\ngit remote add origin ../counter.git\ngit remote -v\n```\n\n`counter.git` 是专门接收和提供版本的裸仓库，没有给人日常编辑的工作区。`origin` 只是你为它登记的名字。确认取回和推送地址都指向新建的 `../counter.git`，再运行下段。Git 允许把本机的另一个仓库当成远程端。[S4][S15][S16]\n\n```bash\ngit push -u origin main\ngit clone -o origin ../counter.git ../partner\ngit -C ../partner config --local user.name \"Menu Partner\"\ngit -C ../partner config --local user.email \"partner@example.invalid\"\n```\n\n推送让共享仓库的 `main` 收到之前的提交，`-u` 还为本地分支登记以后跟踪的上游。`clone` 让同伴有了可单独编辑的仓库。`-C ../partner` 表示仅让这一条 Git 命令在同伴目录执行，你的终端仍留在 `cafe`。[S17][S18]\n\n### 同伴加了一行，为什么你看不见\n\n```bash\nprintf '%s\\n' '周日 17 点后停售冷萃' \u003e\u003e ../partner/menu.txt\ngit -C ../partner add -- menu.txt\ngit -C ../partner commit -m \"标明周日冷萃停售时间\"\ngit -C ../partner push origin main\ncat menu.txt\n```\n\n同伴的文件现在有五行。检查你的菜单，末行依旧只有试卖价格。接下来先获取更新，再对比两边这次差了什么。\n\n```bash\ngit fetch origin\ngit log --oneline HEAD..origin/main\ngit diff HEAD origin/main -- menu.txt\ncat menu.txt\n```\n\n`log` 应列出同伴刚刚写的那一笔提交，`diff` 会显示周日停售时间。可是 `cat` 仍然读出四行。`fetch` 把共享仓库的更新带回来了，你可以审查它，还没必要让它改写正在工作的菜单。[S9][S19]\n\n```bash\ngit merge --ff-only origin/main\ncat menu.txt\ngit status --short --branch\n```\n\n看到第五行后，你已经能解释[店长的开场问题](#where)。同伴确实成功推送了，你自己的 `main` 也要接收这份更新，双方才会读到相同的文件。\n\n:::deep 区分三个看似相同的 main\n`main` 是你在本地推动的分支。共享仓库也有自己的 `main`。`origin/main` 是你本机记下的远程跟踪分支，反映最近同步到的状态。如果同伴刚推送而你还没获取，本地显示“与上游一致”也可能是旧消息。`git pull` 将获取与整合串起来，整合方式受参数和配置影响。担心同伴改到了同一处时，把两步拆开更容易查清情况。[S15][S19][S20]\n:::\n\n## 从改菜单到发起评审 {#review}\n\n当同伴需要先看改动再决定是否接受，可以在 GitHub 上用拉取请求集中展示理由、文件差异和检查结果。先看目标分支，再看改动分支，最后对着验收条件逐项核对。\n\n### 先把需求写到可以验收\n\n下面转到一个假设的 GitHub 团队场景。[同步演习](#sync)的练习仓库仍留在电脑上，无需上传。假定店员反馈“顾客周日傍晚仍然点了冷萃”。你可以在 Issue 里记录问题，附上菜单现状和验收条件。这样即便团队最终采用另一种改法，大家仍然知道要解决什么。[S21]\n\n| 记录项 | 含糊的写法 | 方便同伴验证的写法 |\n| --- | --- | --- |\n| 现象 | 菜单有问题 | 周日 17 点后仍有人点冷萃 |\n| 预期 | 改清楚 | 顾客选饮品时能看到冷萃的停售时间 |\n| 范围 | 优化菜单 | 同步检查纸质版和手机菜单，其他价格保持原样 |\n\n### 让评审者看到你实际改了什么\n\n在真实团队仓库里，一种常见做法是从最新的主分支创建 `cold-brew-hours`，在这条分支提交并推送修改，再发起 Pull Request，简称 PR。创建时把准备接收变化的 `main` 选为 base，把带有新改动的 `cold-brew-hours` 选为 compare。若目标选反，页面展示的差异和计划改变的分支都会偏离你的意图。[S22][S23]\n\n:::flow 评审一份提案\n看理由 | Conversation 里核对投诉与目标\n读差异 | Files changed 里查出每一处增删\n查结果 | Checks 里看配置过的自动检查\n做决定 | 留意见、要求修改或按规则合并\n:::\n\n假如自动检查只验证了价格格式，它能发现“价格缺单位”，却未必发现“纸质版写周六，手机端写周日”。读完变更后亲自按订单场景走一次，往往能补足这些遗漏。提案需要返工时，向同一来源分支追加提交，原有 PR 就能继续评审。[S23][S24]\n\n:::deep 为什么合并后搜不到原来的提交编号\nGitHub 的仓库可允许不同合并方式。普通合并可以保留分支上的提交并增加合并记录。压缩合并会把分散的修改整理成一个新提交。变基合并则逐个重新记录提交，产生新的编号。若同伴说“已经合入”，先读 PR 的合并记录，再查看目标分支上的菜单。只搜你原来的编号，在后两种情况下可能找不到。[S25]\n:::\n\n## 出错时，先找对那一层 {#repair}\n\n撤掉暂存、纠正已提交的价格、处理推送拒绝，分别发生在不同的位置。先查当前分支、磁盘改动、已暂存内容和提交历史。若错误已经共享，补一笔清楚的修正通常更容易向同伴交代。\n\n### 看状态，再选动作\n\n| 你遇到的现象 | 第一件要查的事 | 下一步判断 |\n| --- | --- | --- |\n| 文件刚写完，差异却是空白 | 用 `git status --short` 查有无 `??` | 新文件可能尚未跟踪，也可能已经暂存 |\n| 选错了文件，尚未提交 | 用 `git diff --cached` 查内容 | 已有提交时只取消该文件的暂存，保留工作文件 |\n| 记得提交过，当前菜单却没变 | 用 `git log --all --decorate --oneline` 查分支 | 看提交是否留在另一条分支，别急着再写一遍 |\n| 推送因远端领先而被拒绝 | 获取远端状态，比较两边各自独有的提交 | 查清同伴新增了什么，再按团队方式整合 |\n\n最后一种情况可以在获取之后分别看 `HEAD..origin/main` 和 `origin/main..HEAD`。两个点右边的分支提供候选提交，左边排除已经包含的历史。若两个方向都有结果，双方都推进了。此时要保留彼此的工作，回到[快进与分叉](#branch)检查条件。[S9][S15]\n\n### 演示一次可追溯的撤销\n\n回到上文的 `cafe`。请先确认 `git status --short` 为空，`git log -1 --oneline` 显示“标明周日冷萃停售时间”，然后才运行下一段。这次我们故意添加一条与 22 元矛盾的价格，只在本地提交。\n\n```bash\nprintf '%s\\n' '冷萃特价 12 元' \u003e\u003e menu.txt\ngit add -- menu.txt\ngit commit -m \"练习用，误加未获批准的特价\"\ngit log -1 --oneline\ngit show HEAD:menu.txt\n```\n\n**确认最后一笔是你刚才的练习错误。** 若提交失败或最后一笔写的是其他内容，就不要继续。核对通过后，让 Git 新增一次方向相反的改动。[S26]\n\n```bash\ngit revert --no-edit HEAD\ngit log -3 --oneline\ngit diff HEAD~2 HEAD -- menu.txt\ncat menu.txt\n```\n\n历史里先后留下误加和撤销两笔记录。`HEAD~2` 从当前位置顺着第一条父提交关系回退两步，两版菜单相同，所以这次 `diff` 不应输出内容。再次查看文件，菜单仍有周日停售提醒，练习用特价已经消失。演习到这里结束，两笔新提交都只存在于你的 `cafe`。[S10][S26]\n\n:::deep 撤销的边界\n如果误加特价的提交同时改对了营业时间，整笔反向操作会把后者也带走。这时直接编辑并提交一次针对价格的修正更清楚。若错误涉及私密内容，后续撤销也不会抹掉原始记录。不要继续传播仓库，先按团队流程处理。回想[暂存时如何拆分修改](#stage)，一次只收录一个决定，能让未来的纠正范围更小。\n:::\n\n## 读懂一个陌生的公开项目 {#reuse}\n\n看到一个值得收藏的 GitHub 项目，先弄清自己要阅读源码、运行某个版本、修改项目，还是对外分发。不同目标决定你要找的是说明、发行包、带历史的仓库副本，还是明确的许可条款。\n\n### 用五分钟决定下一步\n\n先读 README 的用途、适用环境和最小示例。假设项目号称“把文本菜单转换成打印版”。检查示例里的输入格式、输出格式和依赖，再挑一条你真正关心的需求，例如中文饮品名能否正常换行。找不到相应证据，就把它列为待验证项。收藏量不能回答这个问题。[S27]\n\n| 你的目标 | 优先入口 | 得到什么 |\n| --- | --- | --- |\n| 只读某个版本的源码 | Download ZIP | 一份快照，不含完整历史 |\n| 想知道某行为什么这样写 | Clone | 默认常规克隆能在本地查看项目历史 |\n| 想使用作者发布的成品 | Releases | 版本说明和作者可能附上的发行文件 |\n| 想向无写权限的项目贡献 | Fork 后建分支 | 在权限允许时有一份独立托管的副本，可向原项目提案 |\n\n下载源码压缩包后找不到版本历史很正常。发布页里的源码包也可能需要自行构建。要复现一次测试结果，记下你检查的具体提交编号。分支名会前进，标签有时也能移动。记录版本比只收藏首页更可靠。[S18][S28][S29][S30]\n\n### 公开可见和允许分发要分别查\n\n假如你准备把菜单工具改名后交给客户，先找项目的 LICENSE，查看你准备使用的版本究竟允许哪些用途、要求保留哪些声明。样例照片、字体和附带的第三方组件还可能适用其他条款。如果没有找到明确授权，先把复制、修改后分发等用途记作待确认，向权利人核实。具体项目有争议时应另行寻求专业意见。[S31]\n\n:::deep 给作者一条值得处理的反馈\n把测试压缩到能复现问题的最小输入。假设中文菜单里只有“周末限定燕麦拿铁”这一行被截断，报告时写清项目版本、操作环境、预期换行和实际截断位置，附上只含虚构商品的样例。若知道如何修复，可以按项目的贡献指南把改动整理成[一份可评审的提案](#review)。先留下能让第二个人看到相同现象的证据，维护者才能判断修复是否有效。\n:::\n\n### 收藏项目时，顺手留下这份记录\n\n- [ ] 写下一句话说明它能替我解决哪个问题。\n- [ ] 记下仓库地址、查看日期和测试过的版本或提交编号。\n- [ ] 找到适配我设备和系统的说明，标记尚未验证的条件。\n- [ ] 区分我准备直接使用的发行文件和需要自行构建的源码。\n- [ ] 若要对外复用，记录许可文件位置、适用范围和待确认的第三方材料。\n\n## 术语表\n\n- Git | 在本地记录项目版本、比较差异和整合历史的工具。 | where\n- GitHub | 托管 Git 仓库并提供在线协作能力的平台。 | where\n- 仓库 Repository | 保存项目历史和引用等信息的地方，普通仓库通常配有工作区。 | start\n- 工作区 Working tree | 当前检出并可以直接编辑的那批项目文件。 | start\n- 提交 Commit | 带有作者、说明、历史关系和项目快照引用的一条记录。 | start\n- 暂存区 Index | 下一份普通提交准备采用的内容集合。 | stage\n- 差异 Diff | 两种指定状态之间具体增加、删除或修改了什么。 | stage\n- 分支 Branch | 指向某次提交、可以随工作推进而移动的名字。 | branch\n- HEAD | 标识当前检出位置，通常指向正在工作的分支。 | branch\n- 快进 Fast-forward | 沿已有历史向前移动分支，无需额外生成合并提交。 | branch\n- 远程仓库 Remote | 可供当前仓库交换版本的另一个仓库，也可以在本机。 | sync\n- 裸仓库 Bare repository | 只有版本管理所需数据、没有日常编辑工作区的仓库。 | sync\n- origin | 常见的远程仓库别名，具体地址由本地配置确定。 | sync\n- 推送 Push | 把本地提交发送给另一仓库并请求更新指定引用。 | sync\n- 获取 Fetch | 获取远端记录并依照配置更新本地保存的远端状态。 | sync\n- 拉取 Pull | 获取更新并尝试整合进当前分支。 | sync\n- Issue | 用于描述、讨论和跟踪问题或计划的条目。 | review\n- 拉取请求 Pull Request | 邀请他人审查一组改动并考虑合入目标分支的提案。 | review\n- 撤销提交 Revert | 以新增提交的方式抵消某次已有提交的改动。 | repair\n- 克隆 Clone | 把已有仓库复制成一份可在本地使用的仓库。 | reuse\n- 派生仓库 Fork | 与上游保有关联、具有独立设置和权限的仓库副本。 | reuse\n- 发行版 Release | 围绕某个版本标签整理的发布记录，可附带构建好的成品。 | reuse\n- 许可证 License | 说明哪些使用方式获得授权，以及需要满足哪些条件的文件。 | reuse\n\n## 参考资料\n\n- [S1] Git 与 GitHub 的分工 | GitHub Docs | https://docs.github.com/en/get-started/start-your-journey/what-is-github | 2026-12-26\n- [S2] 版本快照和三种状态 | Pro Git | https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F | 2026-12-26\n- [S3] 分支与提交之间的关系 | Pro Git | https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell | 2026-12-26\n- [S4] git init 的初始分支与裸仓库 | Git | https://git-scm.com/docs/git-init/2.28.0 | 2026-12-26\n- [S5] git config 的作用域与署名 | Git | https://git-scm.com/docs/git-config | 2026-12-26\n- [S6] git rev-parse 的工作区根目录 | Git | https://git-scm.com/docs/git-rev-parse | 2026-12-26\n- [S7] git status 的双列简短格式 | Git | https://git-scm.com/docs/git-status | 2026-12-26\n- [S8] git diff 的比较范围 | Git | https://git-scm.com/docs/git-diff | 2026-12-26\n- [S9] git log 的历史范围 | Git | https://git-scm.com/docs/git-log | 2026-12-26\n- [S10] 指定提交、父提交与路径的语法 | Git | https://git-scm.com/docs/gitrevisions | 2026-12-26\n- [S11] 忽略规则对已跟踪文件的影响 | Git | https://git-scm.com/docs/gitignore | 2026-12-26\n- [S12] git restore 的暂存目标 | Git | https://git-scm.com/docs/git-restore | 2026-12-26\n- [S13] git switch 与本地改动 | Git | https://git-scm.com/docs/git-switch | 2026-12-26\n- [S14] git merge 的快进条件 | Git | https://git-scm.com/docs/git-merge | 2026-12-26\n- [S15] 本地和远程仓库的协作 | Pro Git | https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes | 2026-12-26\n- [S16] git remote 的名称与地址 | Git | https://git-scm.com/docs/git-remote | 2026-12-26\n- [S17] git push 与上游关系 | Git | https://git-scm.com/docs/git-push | 2026-12-26\n- [S18] git clone 的默认行为与可选参数 | Git | https://git-scm.com/docs/git-clone | 2026-12-26\n- [S19] git fetch 与远程跟踪分支 | Git | https://git-scm.com/docs/git-fetch | 2026-12-26\n- [S20] git pull 的获取与整合步骤 | Git | https://git-scm.com/docs/git-pull | 2026-12-26\n- [S21] 用 Issue 记录和跟踪任务 | GitHub Docs | https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues | 2026-12-26\n- [S22] GitHub 的分支协作流程 | GitHub Docs | https://docs.github.com/en/get-started/using-github/github-flow | 2026-12-26\n- [S23] 选择目标分支与提案分支 | GitHub Docs | https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request | 2026-12-26\n- [S24] PR 的变更、检查与讨论 | GitHub Docs | https://docs.github.com/en/pull-requests/reference/pull-requests | 2026-12-26\n- [S25] GitHub 的三种合并方法 | GitHub Docs | https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github | 2026-12-26\n- [S26] git revert 的反向提交 | Git | https://git-scm.com/docs/git-revert | 2026-12-26\n- [S27] README 的用途 | GitHub Docs | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes | 2026-12-26\n- [S28] 源码快照与归档版本的稳定性 | GitHub Docs | https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives | 2026-12-26\n- [S29] 发行版本与标签 | GitHub Docs | https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases | 2026-12-26\n- [S30] Fork 与上游仓库的关系 | GitHub Docs | https://docs.github.com/en/pull-requests/reference/forks | 2026-12-26\n- [S31] 公开仓库的许可与用途 | GitHub Docs | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository | 2026-12-26\n- [S32] 同一文件中的已暂存和未暂存改动 | Pro Git | https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository | 2026-12-26\n\n"}</script>
+<script>(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const esc = (x) =>
+    String(x).replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const book = JSON.parse($("handbook").textContent);
+  const chapters = book.chapters,
+    num = (n) => String(n + 1).padStart(2, "0");
+  const paths = {
+    home: "M3 9l9-6 9 6v12H3z M9 21v-8h6v8",
+    book: "M3 4q6-1 9 2 3-3 9-2v16q-6-1-9 2-3-3-9-2zM12 6v16",
+    grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    panel: "M3 4h18v16H3zM9 4v16",
+    search: "M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5",
+    arrow: "M4 12h16m-7-7 7 7-7 7",
+    right: "M9 5l7 7-7 7",
+    close: "M5 5l14 14M19 5 5 19",
+    check: "M4 12l5 5L20 6",
+    down: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+    tag: "M6 3h12v18l-6-4-6 4z",
+    note: "M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3",
+    source: "M9 15l6-6m-8 3-2 2a4 4 0 0 0 5 6l3-3M11 7l3-3a4 4 0 1 1 6 5l-3 3",
+    notebook: "M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h4",
+    print: "M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v8H6zM17 11h1",
+    moon: "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z",
+    sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1",
+    more: "M5 12h.1m6.9 0h.1m6.9 0h.1",
+    top: "M5 10l7-7 7 7M12 3v18",
+  };
+  const icon = (name, size = 18, fill = false) =>
+    `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="${name === "more" ? 3.2 : 1.7}"><path d="${paths[name]}"/></svg>`;
+  all("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+  document.title = book.title + " · Knowledge Mastery";
+  document.body.dataset.art = book.cover;
+  $("crumb").textContent = book.title;
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector("kbd").textContent = "Ctrl K";
+
+  const storeKey = "km:1:" + book.id;
+  const defaults = {
+    dark: false,
+    font: 16,
+    width: 270,
+    mode: "read",
+    last: chapters[0].id,
+    notes: {},
+    saved: {},
+    done: {},
+    tasks: {},
+    positions: {},
+  };
+  let prefs = { ...defaults },
+    cacheOK = true;
+  function noStorage() {
+    cacheOK = false;
+    $("saveHint").textContent = "记录仅本次有效，请导出";
+  }
+  try {
+    const fromDisk = JSON.parse(localStorage.getItem(storeKey) || "{}");
+    for (const [k, v] of Object.entries(fromDisk)) {
+      if (Object.prototype.hasOwnProperty.call(defaults, k) && v !== null && typeof v === typeof defaults[k])
+        prefs[k] = v;
+    }
+  } catch {
+    noStorage();
+  }
+  const valid = (id) => chapters.some((c) => c.id === id);
+  if (!valid(prefs.last)) prefs.last = chapters[0].id;
+  if (prefs.mode !== "deep") prefs.mode = "read";
+  let route,
+    timer,
+    scrollTimer,
+    resumed = false;
+  const minute = (n) => Math.max(1, Math.ceil(n / 340));
+  const src = (id) => book.sources.find((s) => s.id === id);
+  const ch = (id) => chapters.find((c) => c.id === id);
+  const finished = () => chapters.filter((c) => prefs.done[c.id]).length;
+  function persist() {
+    if (cacheOK)
+      try {
+        localStorage.setItem(storeKey, JSON.stringify(prefs));
+      } catch {
+        noStorage();
+      }
+  }
+  function flash(txt) {
+    $("toast").textContent = txt;
+    $("toast").classList.add("visible");
+    clearTimeout(timer);
+    timer = setTimeout(() => $("toast").classList.remove("visible"), 2300);
+  }
+  function appearance() {
+    document.body.toggleAttribute("data-dark", !!prefs.dark);
+    $("theme").innerHTML = icon(prefs.dark ? "sun" : "moon");
+    prefs.font = Math.max(14, Math.min(22, prefs.font));
+    setWidth(prefs.width);
+    $("fontVal").textContent = prefs.font;
+    document.documentElement.style.setProperty("--fs", prefs.font + "px");
+  }
+  function go(hash) {
+    if (location.hash === hash) draw();
+    else location.hash = hash;
+  }
+  const chapterPath = (id, topic = "", mode = prefs.mode) =>
+    "#" + mode + "/" + id + (topic ? "/" + topic : "");
+  function drawer(show) {
+    const mobile = innerWidth <= 980;
+    document.body.classList.toggle("drawer", mobile && show);
+    $("shade").hidden = !(show && mobile);
+    if (!mobile) {
+      document.body.classList.toggle("compact", !show);
+      keepPlace();
+    }
+    $("sidebutton").setAttribute("aria-expanded", String(show));
+  }
+  function setWidth(v) {
+    prefs.width = Math.round(Math.min(392, Math.max(232, v)));
+    document.documentElement.style.setProperty("--sw", prefs.width + "px");
+    $("resizer").setAttribute("aria-valuenow", String(prefs.width));
+  }
+  $("resizer").onpointerdown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    document.body.classList.add("dragging");
+  };
+  $("resizer").onpointermove = (e) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      setWidth(e.clientX);
+      keepPlace();
+    }
+  };
+  $("resizer").onlostpointercapture = () => {
+    document.body.classList.remove("dragging");
+    persist();
+  };
+  $("resizer").onkeydown = (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setWidth(prefs.width + (e.key === "ArrowRight" ? 10 : -10));
+      keepPlace();
+      persist();
+    }
+  };
+  function foldLabel() {
+    document.querySelector('[data-do="fold"]').textContent = document.querySelector(
+      "#outline details:not([open])",
+    )
+      ? "全部展开"
+      : "全部收起";
+  }
+  $("outline").addEventListener("toggle", foldLabel, true);
+  function groupFor(c) {
+    const i = chapters.indexOf(c);
+    return book.groups.filter(([, id]) => chapters.indexOf(ch(id)) <= i).pop();
+  }
+  function sideIndex() {
+    const c = route.chapter,
+      target = $("right");
+    const jump = (id, label, n) =>
+      `<button data-do="jump" data-anchor="${id}"><i>${num(n)}</i><span>${esc(label)}</span></button>`;
+    const groupLinks = book.groups
+      .map(([name, id], i) => ($("part-" + id) ? jump("part-" + id, name, i) : ""))
+      .join("");
+    let markup = "";
+    if (c) {
+      const ids = [
+        ...new Set(c.links.concat(chapters.filter((x) => x.links.includes(c.id)).map((x) => x.id))),
+      ].filter((x) => x !== c.id);
+      markup = `<h4>本章导航</h4>${c.topics.map((t, i) => jump(t.id, t.title, i)).join("")}`;
+      const names = book.terms.filter((t) => t.chapter === c.id);
+      if (names.length)
+        markup += `<h4>术语速查</h4><div class="pills">${names.map((t) => `<button data-do="define" data-key="${book.terms.indexOf(t)}">${esc(t.name)}</button>`).join("")}</div>`;
+      if (ids.length)
+        markup +=
+          "<h4>关联章节</h4>" +
+          ids
+            .slice(0, 5)
+            .map((id) => `<a href="${chapterPath(id)}">${esc(ch(id).title)} ↗</a>`)
+            .join("");
+      markup += `<h4>原始资料 · ${c.refs.length}</h4>${c.refs
+        .slice(0, 5)
+        .map(
+          (id) =>
+            `<a href="#source/${id}" data-ref="${id}"><i>${id}</i><span>${esc(src(id).title)}</span></a>`,
+        )
+        .join("")}<button class="link" data-do="refs">查看全部出处 →</button>`;
+    } else if (route.page === "tools") {
+      markup =
+        "<h4>工具导航</h4>" +
+        chapters
+          .filter((c) => c.calculators)
+          .map((c, i) => jump("tool-" + c.id, c.title, i))
+          .join("");
+    } else if (groupLinks) {
+      const s = book.stats;
+      markup = "<h4>分篇索引</h4>" + groupLinks;
+      if (route.page === "overview")
+        markup += `<h4>查阅与实践</h4><a href="#terms">术语词典 <em>${s.terms}</em></a><a href="#sources">原始资料 <em>${s.sources}</em></a>${s.calculators ? `<a href="#tools">计算工具 <em>${s.calculators}</em></a>` : ""}${s.checks ? `<a href="#tasks">核对清单 <em>${s.checks}</em></a>` : ""}<h4>离线使用</h4><button data-do="md">${icon("down", 15)}下载 Markdown</button><button data-do="print">${icon("print", 15)}打印或保存 PDF</button>`;
+    } else {
+      markup =
+        "<h4>继续阅读</h4>" +
+        chapters
+          .filter((c) => (route.page === "tasks" ? c.checks : prefs.saved[c.id] || prefs.notes[c.id]))
+          .map((c) => `<a href="${chapterPath(c.id)}">${esc(c.title)}</a>`)
+          .join("") +
+        '<a href="#overview">全书总览 →</a>';
+    }
+    target.innerHTML = markup;
+    target.scrollTop = 0;
+    spy();
+  }
+  function spy() {
+    const links = all("#right [data-anchor]");
+    let active = links[0];
+    for (const item of links) if ($(item.dataset.anchor)?.getBoundingClientRect().top <= 110) active = item;
+    if (links.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 2 && scrollY > 0)
+      active = links.at(-1);
+    for (const item of links) item.classList.toggle("here", item === active);
+  }
+
+  function navigation() {
+    const saved = chapters.filter((c) => prefs.saved[c.id] || prefs.notes[c.id]);
+    const categories = [
+      ["overview", "grid", "全书总览", book.groups.length + " 篇"],
+      ...(book.stats.calculators ? [["tools", "panel", "计算工具", book.stats.calculators]] : []),
+      ["terms", "book", "术语词典", book.terms.length],
+      ["sources", "source", "参考资料", book.sources.length],
+      ...(book.stats.checks ? [["tasks", "check", "随身清单", book.stats.checks]] : []),
+      ["saved", "tag", "收藏与笔记", saved.length],
+    ];
+    $("links").innerHTML = categories
+      .map(
+        ([id, ic, label, n]) =>
+          `<a class="navrow ${route.page === id ? "active" : ""}" href="#${id}">${icon(ic, 17)} ${label}<span class="num">${n}</span></a>`,
+      )
+      .join("");
+    const before = $("outline").scrollTop;
+    const collapsed = all("#outline details:not([open])").map((d) => d.dataset.start);
+    $("outline").innerHTML = book.groups
+      .map(([name, first], i) => {
+        const a = chapters.indexOf(ch(first)),
+          b = i + 1 < book.groups.length ? chapters.indexOf(ch(book.groups[i + 1][1])) : chapters.length;
+        const part = chapters.slice(a, b);
+        return (
+          `<details data-start="${first}" ${!collapsed.includes(first) || part.includes(route.chapter) ? "open" : ""}><summary><span><i>${num(i)}</i>${esc(name)}</span>${icon("right", 14)}</summary>` +
+          part
+            .map(
+              (c, j) =>
+                `<a href="${chapterPath(c.id)}" class="navrow ${route.chapter === c ? "active" : ""}"><span class="index">${i + 1}.${j + 1}</span>${esc(c.title)}${prefs.done[c.id] ? icon("check", 15) : ""}</a>` +
+                (route.chapter === c
+                  ? `<div class="subtoc">${c.topics.map((t) => `<a href="${chapterPath(c.id, t.id)}">${esc(t.title)}</a>`).join("")}</div>`
+                  : ""),
+            )
+            .join("") +
+          "</details>"
+        );
+      })
+      .join("");
+    $("outline").scrollTop = before;
+    foldLabel();
+    let active = $("outline").querySelector(".active");
+    if (active) {
+      let r = active.getBoundingClientRect(),
+        b = $("outline").getBoundingClientRect();
+      if (r.top < b.top || r.bottom > b.bottom) $("outline").scrollTop += r.top - b.top - 30;
+    }
+    $("progress").textContent = finished() + " / " + chapters.length + " 章";
+    document.querySelector(".track div").style.width = (finished() / chapters.length) * 100 + "%";
+    all("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === route.page)));
+  }
+  function overview() {
+    const s = book.stats,
+      next = ch(prefs.last);
+    const groups = new Map(book.groups.map(([a, b]) => [b, a]));
+    const started = prefs.positions[next.id] !== undefined || finished() > 0;
+    const items = chapters
+      .map(
+        (c, i) =>
+          (groups.has(c.id)
+            ? `<div class="groupTitle" id="part-${c.id}"><span>第 ${num([...groups.keys()].indexOf(c.id))} 篇</span>${esc(groups.get(c.id))}</div>`
+            : "") +
+          `<div class="entry"><span class="chapNo">${num(i)}</span><div>
+ <a href="${chapterPath(c.id)}" class="chapTitle"><h3>${esc(c.title)}</h3><span class="small">${prefs.done[c.id] ? "已读" : minute(c.size) + " 分钟"} ${icon("arrow", 16)}</span></a>
+ <p>${c.summary}</p><div class="chaplinks">${c.topics.map((t) => `<a href="${chapterPath(c.id, t.id)}">${esc(t.title)}</a>`).join("")}</div></div></div>`,
+      )
+      .join("");
+    return `<section class="hero"><div>
+ <div class="eyebrow">${book.kind === "learn" ? "专业知识全书" : "生活决策指南"}　/　${esc(book.audience)}</div>
+ <h1>${esc(book.title)}</h1><p>${esc(book.subtitle)}</p>
+ <div class="heroStats"><span><b>${book.groups.length}</b> 篇</span><i></i><span><b>${s.chapters}</b> 章</span><i></i><span><b>${s.topics}</b> 节</span><i></i>
+ <a href="#terms"><b>${s.terms}</b> 个术语</a><i></i><a href="#sources"><b>${s.sources}</b> 份资料</a><i></i><span>约 <b>${minute(s.size)}</b> 分钟</span></div>
+ <div class="row"><button class="pill" data-do="begin">${started ? "继续阅读 · " + num(chapters.indexOf(next)) : "开始阅读"} ${icon("arrow", 17)}</button>
+ <button class="link" data-do="guide">如何使用本书 ${icon("right", 14)}</button></div>
+ </div>${$("art").innerHTML.replace("<svg ", '<svg class="art" ')}</section>
+ ${book.scope ? `<p class="scope">${esc(book.scope)}</p>` : ""}
+ <div class="between sectionHead"><h2>章节导览</h2><div class="row viewSwitch"><button data-do="density" data-level="long" aria-pressed="true">提要</button><button data-do="density" data-level="short" aria-pressed="false">目录</button></div></div>
+ ${items}`;
+  }
+  function markTools(c) {
+    const saved = !!prefs.saved[c.id],
+      done = !!prefs.done[c.id];
+    return `<div class="row"><button class="link" data-do="bookmark" aria-pressed="${saved}">${icon("tag", 17, saved)}${saved ? "已收藏" : "收藏本章"}</button><button class="link" data-do="note">${icon("note", 17)}${prefs.notes[c.id] ? "编辑笔记" : "记笔记"}</button></div>
+ <button class="pill" data-do="done" aria-pressed="${done}">${icon("check", 16)}${done ? "已读完 · 撤销" : "标为已读"}</button>`;
+  }
+  function article(c, full) {
+    const i = chapters.indexOf(c);
+    return `<article class="article ${full ? "full" : ""}" data-chapter="${c.id}" data-ordinal="${i}" aria-label="第 ${num(i)} 章 ${esc(c.title)}">
+ <div class="between"><a href="#overview" class="eyebrow">${esc(groupFor(c)[0])}　/　第 ${num(i)} 章</a><div class="row">
+ <button class="icon" data-do="note" aria-label="记笔记" title="记笔记">${icon("note", 19)}</button>
+ <button class="icon" data-do="bookmark" aria-label="收藏本章" title="收藏本章"></button></div></div>
+ <h1>${esc(c.title)}</h1>
+ <div class="meta"><span>${c.topics.length} 节</span><span>全章约 ${minute(c.size)} 分钟</span><button class="link" data-do="refs">${c.refs.length} 份资料</button><button class="link" data-do="terms">本章术语</button></div>
+ <div class="lead">${c.summary}</div>${c.body}
+ <div class="expandBox"><button data-do="expand" class="link">让 AI 继续研究本章 ${icon("arrow", 15)}</button><p class="small">生成一段可复制的提问，你来决定是否发送。</p></div>
+ <div class="markbar"></div>
+ ${i === chapters.length - 1 ? '<div class="chapterNav"><a href="#overview">返回全书导览　↑</a></div>' : ""}</article>`;
+  }
+  function showMarks(c = route.chapter, el = c && mounted(c.id)) {
+    if (!el) return;
+    el.querySelector(".markbar").innerHTML = markTools(c);
+    const b = el.querySelector('.icon[data-do="bookmark"]');
+    b.setAttribute("aria-pressed", String(!!prefs.saved[c.id]));
+    b.innerHTML = icon("tag", 19, !!prefs.saved[c.id]);
+  }
+  function term(t) {
+    return `<div class="term"><h3>${esc(t.name)}</h3><p>${esc(t.meaning)}</p><a class="link" href="${chapterPath(t.chapter)}">${esc(ch(t.chapter).title)}　→</a></div>`;
+  }
+  function source(s) {
+    const cited = chapters.filter((c) => c.refs.includes(s.id));
+    const target = s.url.startsWith("local:")
+      ? esc(s.title) + " · " + esc(s.url.slice(6))
+      : `<a rel="noopener noreferrer" target="_blank" href="${esc(s.url)}">${esc(s.title)} ↗</a>`;
+    return `<div class="source"><h3><i>${s.id}</i>${target}</h3><p class="small">${esc(s.publisher)}　·　核查于 ${esc(s.checked)}</p><div class="row">${cited.map((c) => `<a class="link" href="${chapterPath(c.id)}">${esc(c.title)} →</a>`).join("")}</div></div>`;
+  }
+  function collection() {
+    if (route.page === "tools") {
+      return (
+        '<div class="catalog article full"><h1>计算工具</h1><p class="scope">各项均以原章的案例为初值。结果用于情景估算，切换页面后恢复示例值。</p>' +
+        chapters
+          .filter((c) => c.calculators)
+          .map((c) => {
+            const tmp = document.createElement("div");
+            tmp.innerHTML = c.body;
+            return `<section id="tool-${c.id}"><div class="groupTitle">${esc(c.title)} <a class="link" href="${chapterPath(c.id, "", "deep")}">查看假设 →</a></div>${all(
+              ".calc",
+              tmp,
+            )
+              .map((x) => x.outerHTML)
+              .join("")}</section>`;
+          })
+          .join("") +
+        "</div>"
+      );
+    }
+    if (route.page === "tasks") {
+      let html =
+        '<div class="catalog"><h1>随身清单</h1><p>把各章的行动项放在一起，勾选结果会同步回原章。可从菜单导出记录。</p>';
+      for (const c of chapters.filter((c) => c.checks)) {
+        const doc = document.createElement("div");
+        doc.innerHTML = c.body;
+        html +=
+          `<div class="sectionHead between"><h3>${esc(c.title)}</h3><a class="link" href="${chapterPath(c.id, "", "deep")}">回到本章 →</a></div><div class="tasks">` +
+          all(".check", doc)
+            .map((x) => x.outerHTML)
+            .join("") +
+          "</div>";
+      }
+      return html + "</div>";
+    }
+    if (route.page === "saved") {
+      const list = chapters.filter((c) => prefs.saved[c.id] || prefs.notes[c.id]);
+      return `<div class="catalog"><h1>收藏与笔记</h1><p>本浏览器中的私人记录。移动文件、清理缓存或换设备前，建议先导出。</p>
+  <button class="link" data-do="notes">导出记录 ↓</button>
+  ${list.map((c) => `<section class="annotation"><h3><a href="${chapterPath(c.id)}">${prefs.saved[c.id] ? "★ " : ""}${esc(c.title)} →</a></h3><p>${esc(prefs.notes[c.id] || "")}</p><button class="link" data-edit="${c.id}">编辑笔记</button></section>`).join("") || '<p class="scope">还没有记录。打开一章，用右上的书签或笔记图标开始收藏。</p>'}</div>`;
+    }
+    const terms = route.page === "terms";
+    return `<div class="catalog"><h1>${terms ? "术语词典" : "参考资料"}</h1><p>${terms ? "共 " + book.terms.length + " 个词条。点击章节名，回到使用它的地方。" : "共 " + book.sources.length + " 项。查看原始资料需要联网，部分来源可能要求登录。"}</p>
+ <input class="filter" id="filter" type="search" placeholder="${terms ? "查找术语或释义" : "搜索标题、机构或编号"}" aria-label="筛选条目"><div id="list"></div></div>`;
+  }
+  function filter() {
+    const q = $("filter").value.trim().toLowerCase(),
+      t = route.page === "terms";
+    const matches = (t ? book.terms : book.sources).filter((a) =>
+      Object.values(a).join(" ").toLowerCase().includes(q),
+    );
+    const groupOf = new Map();
+    for (const c of chapters) {
+      const part = groupFor(c)[1];
+      if (t) groupOf.set(c.id, part);
+      else for (const id of c.refs) if (!groupOf.has(id)) groupOf.set(id, part);
+    }
+    $("list").innerHTML =
+      book.groups
+        .map(([name, id], i) => {
+          const rows = matches.filter((x) => groupOf.get(t ? x.chapter : x.id) === id);
+          return rows.length
+            ? `<section id="part-${id}"><div class="groupTitle"><span>第 ${num(i)} 篇</span>${esc(name)} · ${rows.length}</div>${rows.map(t ? term : source).join("")}</section>`
+            : "";
+        })
+        .join("") || "没有匹配项，试试更短的关键词。";
+    if (route) sideIndex();
+  }
+  function modal(title, html) {
+    $("dialog").classList.toggle("wide", html.includes('class="zoomed"'));
+    $("dialogtitle").textContent = title;
+    $("dialogbody").innerHTML = html;
+    if (!$("dialog").open) $("dialog").showModal();
+    $("dialog").scrollTop = 0;
+    $("dialogbody").scrollTop = 0;
+  }
+  function dismiss() {
+    if ($("dialog").open) $("dialog").close();
+    $("dialog").classList.remove("wide");
+  }
+  function search() {
+    modal(
+      "搜索整本手册",
+      '<input type="search" class="filter" id="query" aria-label="搜索整本手册" placeholder="输入关键词，搜索章节、正文和词典"><div id="matches"></div>',
+    );
+    const box = $("query");
+    box.focus();
+    const rows = [];
+    for (const c of chapters) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = c.body;
+      rows.push({ title: c.title, text: unhtml(c.summary), url: chapterPath(c.id) });
+      let anchor = "";
+      let db = 0;
+      for (const el of tmp.children) {
+        if (el.tagName === "H3") anchor = el.id;
+        const deep = el.classList.contains("deep");
+        const label = el.querySelector("h4")?.textContent;
+        rows.push({
+          title: c.title + (deep ? " · 深读" : "") + (label ? " / " + label : ""),
+          text: el.textContent,
+          url: chapterPath(c.id, deep ? "depth" + db++ : anchor, deep ? "deep" : prefs.mode),
+        });
+      }
+    }
+    for (const t of book.terms)
+      rows.push({ title: "词典 · " + t.name, text: t.meaning, url: chapterPath(t.chapter) });
+    for (const s of book.sources) rows.push({ title: s.title, text: s.publisher, url: "#source/" + s.id });
+    box.oninput = () => {
+      const q = box.value.trim().toLowerCase();
+      if (!q) {
+        $("matches").innerHTML = '<p class="small">搜索包含深读内容。按 Esc 关闭。</p>';
+        return;
+      }
+      const hits = rows.filter((r) => (r.text + " " + r.title).toLowerCase().includes(q));
+      $("matches").innerHTML =
+        `<p class="small">${hits.length} 处匹配${hits.length > 60 ? "，先显示前 60 处" : ""}</p>` +
+        hits
+          .slice(0, 60)
+          .map((r) => {
+            const pos = r.text.toLowerCase().indexOf(q),
+              begin = Math.max(0, pos - 28);
+            const short = (begin ? "…" : "") + r.text.slice(begin, begin + 110);
+            const i = short.toLowerCase().indexOf(q);
+            const snippet =
+              i === -1
+                ? esc(short)
+                : esc(short.slice(0, i)) +
+                  "<mark>" +
+                  esc(short.slice(i, i + q.length)) +
+                  "</mark>" +
+                  esc(short.slice(i + q.length));
+            return `<a href="${r.url}" class="match"><b>${esc(r.title)}</b><span>${snippet}</span></a>`;
+          })
+          .join("");
+    };
+    box.oninput();
+  }
+  function unhtml(s) {
+    const d = document.createElement("div");
+    d.innerHTML = s;
+    return d.textContent;
+  }
+  function hydrate(main, chapter = null) {
+    all(":scope > h3", main).forEach((h, i) => {
+      h.dataset.number = num(i);
+    });
+    all(".picture img", main).forEach((img) => img.addEventListener("load", spy, { once: true }));
+    if (chapter) {
+      const terms = book.terms.filter((t) => t.chapter === chapter.id);
+      if (terms.length)
+        main
+          .querySelector(".expandBox")
+          .insertAdjacentHTML(
+            "beforebegin",
+            `<section class="gloss"><h4>本章关键词</h4>${terms.map((t) => `<button data-do="define" data-key="${book.terms.indexOf(t)}">${esc(t.name)}</button>`).join("")}</section>`,
+          );
+    }
+    all(".article .table-wrap", main).forEach((box, i) => {
+      const table = box.querySelector("table");
+      if (table.tBodies[0].rows.length >= 3 && table.rows[0].cells.length >= 2) {
+        box.id = "compare-" + (chapter?.id || "list") + "-" + i;
+        box.insertAdjacentHTML(
+          "afterend",
+          `<button class="compareButton" data-do="compare" data-table="${box.id}">${icon("panel", 14)} 选择两行对照</button>`,
+        );
+      }
+    });
+    all(".cite", main).forEach((a) => {
+      a.title = src(a.dataset.ref).title;
+      a.setAttribute("aria-label", "参考资料 " + a.dataset.ref + " " + a.title);
+    });
+    all("[data-task]", main).forEach((b) => {
+      b.checked = prefs.tasks[b.dataset.task] ?? b.defaultChecked;
+    });
+    all("pre", main).forEach((el) =>
+      el.insertAdjacentHTML("beforeend", '<button data-do="copy">复制</button>'),
+    );
+    if (route.page === "read") {
+      all(".deep", main).forEach((d, i) => {
+        d.insertAdjacentHTML(
+          "beforebegin",
+          `<button class="goDeep" data-deep="${i}">${icon("book")} 深读　${esc(d.querySelector("h4").textContent)} ${icon("right", 15)}</button>`,
+        );
+      });
+    }
+    if (route.page === "deep")
+      all('[href^="#read/"]', main).forEach((a) => (a.hash = a.hash.replace("#read/", "#deep/")));
+    if ($("filter")) {
+      filter();
+      $("filter").oninput = filter;
+    }
+    if (chapter) showMarks(chapter, main);
+  }
+  function draw() {
+    $("content").classList.remove("short");
+    dismiss();
+    if (innerWidth <= 980) drawer(false);
+    menu(false);
+    const [, page, slug, anchor] = location.hash.match(/^#([a-z]+)(?:\/([\w-]+))?(?:\/([\w-]+))?$/) || [];
+    if (page === "source" && src(slug)) {
+      history.replaceState(null, "", "#sources");
+    }
+    const chapter = ["read", "deep"].includes(page) ? ch(slug) : null;
+    route = {
+      chapter,
+      page: chapter
+        ? page
+        : ["terms", "saved", "sources", "tasks", "tools"].includes(page)
+          ? page
+          : page === "source"
+            ? "sources"
+            : "overview",
+    };
+    if (chapter) {
+      prefs.last = chapter.id;
+      prefs.mode = page;
+      persist();
+    }
+    navigation();
+    const html = chapter ? '<div id="stream"></div>' : route.page === "overview" ? overview() : collection();
+    $("content").innerHTML =
+      html +
+      `<footer>Knowledge Mastery　·　${esc(book.title)}　/　离线版<br>阅读时长按每分钟约 340 个汉字或英文词估算。上方菜单可导出源稿、打印完整手册。</footer>`;
+    if (chapter) openStream(chapter, anchor, resumed);
+    else {
+      hydrate($("content"));
+      window.scrollTo(0, 0);
+    }
+    sideIndex();
+    if (page === "source" && src(slug)) modal("原始资料", source(src(slug)));
+    resumed = false;
+    remember();
+  }
+  // Keep one continuous run of chapters, growing at either edge when approached.
+  // Chapter controls always use the enclosing article, even at a page boundary.
+  const readingTop = () => $("toolbar").offsetHeight + 22;
+  const owner = (el) => ch(el?.closest("article[data-chapter]")?.dataset.chapter) || route.chapter;
+  const mounted = (id) => $("stream")?.querySelector(`article[data-chapter="${id}"]`);
+  function mount(index, before = false) {
+    const c = chapters[index],
+      stream = $("stream");
+    stream.insertAdjacentHTML(before ? "afterbegin" : "beforeend", article(c, route.page === "deep"));
+    const el = before ? stream.firstElementChild : stream.lastElementChild;
+    hydrate(el, c);
+    return el;
+  }
+  function nearEdges(active) {
+    const stream = $("stream");
+    if (!stream) return;
+    const first = stream.firstElementChild,
+      last = stream.lastElementChild;
+    const start = Number(first.dataset.ordinal),
+      end = Number(last.dataset.ordinal);
+    if (start > 0 && (first === active || first.getBoundingClientRect().top > -innerHeight * 1.5)) {
+      const top = first.getBoundingClientRect().top;
+      mount(start - 1, true);
+      // Preserve the exact screen coordinate of the existing text.
+      window.scrollBy(0, first.getBoundingClientRect().top - top);
+    }
+    if (
+      end + 1 < chapters.length &&
+      (last === active || last.getBoundingClientRect().bottom < innerHeight * 2.5)
+    )
+      mount(end + 1);
+  }
+  function openStream(chapter, anchor, resume) {
+    const i = chapters.indexOf(chapter),
+      start = Math.max(i - 1, 0),
+      end = Math.min(i + 1, chapters.length - 1);
+    for (let n = start; n <= end; n++) mount(n);
+    const el = mounted(chapter.id);
+    el.classList.add("current");
+    const pos = prefs.positions[chapter.id];
+    let top = el.getBoundingClientRect().top + scrollY - readingTop();
+    if (resume && pos && typeof pos === "object") {
+      const block = el.children[pos.block];
+      if (block && block.offsetHeight && pos.mode === route.page) {
+        top = scrollY + block.getBoundingClientRect().top + block.offsetHeight * pos.within - readingTop();
+      } else top += el.offsetHeight * pos.ratio;
+    } else if (resume && typeof pos === "number") {
+      // v0.2 recorded the fraction of the scrollable area of one page.
+      top += pos * Math.max(0, el.offsetHeight - innerHeight + readingTop());
+    } else if (anchor) {
+      const target = chapter.topics.some((t) => t.id === anchor)
+        ? $(anchor)
+        : /^depth\d+$/.test(anchor)
+          ? all(".deep", el)[Number(anchor.slice(5))]
+          : null;
+      if (target && target.offsetHeight) top = scrollY + target.getBoundingClientRect().top - readingTop();
+    }
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function followChapter() {
+    const stream = $("stream");
+    if (!stream) return;
+    const line = readingTop() + Math.min(130, innerHeight * 0.17);
+    let el = stream.querySelector(".current");
+    while (el.nextElementSibling && el.nextElementSibling.getBoundingClientRect().top <= line)
+      el = el.nextElementSibling;
+    while (el.previousElementSibling && el.getBoundingClientRect().top > line) el = el.previousElementSibling;
+    nearEdges(el);
+    const c = ch(el.dataset.chapter);
+    if (route.chapter !== c) {
+      stream.querySelector(".current").classList.remove("current");
+      el.classList.add("current");
+      route.chapter = c;
+      prefs.last = c.id;
+      // Passive scrolling should never add a back/forward history entry.
+      history.replaceState(null, "", chapterPath(c.id));
+      navigation();
+      sideIndex();
+    }
+    const top = readingTop(),
+      bounds = el.getBoundingClientRect();
+    const ratio = (top - bounds.top) / Math.max(1, bounds.height);
+    let block = 0;
+    for (let i = 0; i < el.children.length; i++) {
+      const child = el.children[i];
+      if (!child.offsetHeight) continue;
+      if (child.getBoundingClientRect().top > top) break;
+      block = i;
+    }
+    const r = el.children[block].getBoundingClientRect();
+    prefs.positions[c.id] = { ratio, block, within: (top - r.top) / Math.max(1, r.height), mode: route.page };
+    const final = !el.nextElementSibling && Number(el.dataset.ordinal) === chapters.length - 1;
+    const finished = final && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    $("position").style.width =
+      (finished
+        ? 100
+        : (100 * (Number(el.dataset.ordinal) + Math.min(1, Math.max(0, ratio)))) / chapters.length) + "%";
+  }
+  function remember() {
+    if (!route || printing) return;
+    if (route.chapter) {
+      // A new hash may already have been set while hashchange is still queued.
+      if (location.hash.split("/").slice(0, 2).join("/") !== chapterPath(route.chapter.id)) return;
+      followChapter();
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(persist, 150);
+    } else $("position").style.width = "0";
+    spy();
+  }
+  // Width changes reflow all preceding chapters. Keep the reading line attached
+  // to the same paragraph instead of retaining the old document-wide scrollY.
+  let lastWidth = innerWidth,
+    printing = false;
+  function keepPlace() {
+    const c = route?.chapter;
+    if (!c || printing) return;
+    const pos = prefs.positions[c.id];
+    if (!pos || typeof pos !== "object") return;
+    const block = mounted(c.id)?.children[pos.block];
+    if (block?.offsetHeight)
+      window.scrollBy(0, block.getBoundingClientRect().top + block.offsetHeight * pos.within - readingTop());
+    remember();
+  }
+
+  function download(suffix, text) {
+    const file = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = book.title.replace(/[\\/:*?"<>|]/g, "-") + suffix + ".md";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+  }
+  function exportNotes() {
+    const notes = chapters.map((c) => {
+      const d = document.createElement("div");
+      d.innerHTML = c.body;
+      const tasks = all("[data-task]", d).map(
+        (el) =>
+          "- [" +
+          ((prefs.tasks[el.dataset.task] ?? el.checked) ? "x" : " ") +
+          "] " +
+          el.parentElement.textContent,
+      );
+      return (
+        "## " +
+        c.title +
+        "\n\n" +
+        (prefs.done[c.id] ? "已读" : "未标记") +
+        (prefs.saved[c.id] ? " · 已收藏" : "") +
+        "\n\n" +
+        (prefs.notes[c.id] || "") +
+        "\n\n" +
+        tasks.join("\n")
+      );
+    });
+    download("-阅读记录", "# " + book.title + " · 阅读记录\n\n" + notes.join("\n\n"));
+  }
+  function edit(id) {
+    modal(
+      "笔记 · " + ch(id).title,
+      `<textarea id="memo" aria-label="本章笔记" placeholder="记下自己的理解、疑问或下一步行动。">${esc(prefs.notes[id] || "")}</textarea><div class="between"><small>${cacheOK ? "笔记保存在本浏览器中" : "仅在本次打开期间保存，请导出"}</small><button id="save" class="pill">保存笔记</button></div>`,
+    );
+    $("memo").focus();
+    $("save").onclick = () => {
+      prefs.notes[id] = $("memo").value.trim();
+      persist();
+      dismiss();
+      if (route.page === "saved") draw();
+      else {
+        navigation();
+        showMarks(ch(id));
+      }
+      flash(cacheOK ? "笔记已更新" : "请在关闭网页前导出笔记");
+    };
+  }
+  function calculate(box) {
+    const vals = new Map();
+    for (const el of all("[data-var]", box)) {
+      if (!el.validity.valid || !Number.isFinite(el.valueAsNumber)) {
+        box.querySelector("output").textContent = el.validity.rangeOverflow
+          ? "不得超过 " + el.max
+          : el.validity.stepMismatch
+            ? "请按步长 " + el.step + " 输入"
+            : "请输入有效的非负数";
+        return;
+      }
+      vals.set(el.dataset.var, el.valueAsNumber);
+    }
+    const stack = [];
+    for (const t of JSON.parse(box.dataset.rpn)) {
+      if (typeof t === "number") stack.push(t);
+      else if (vals.has(t)) stack.push(vals.get(t));
+      else {
+        const y = stack.pop(),
+          x = stack.pop();
+        stack.push(t === "+" ? x + y : t === "-" ? x - y : t === "*" ? x * y : y === 0 ? NaN : x / y);
+      }
+    }
+    box.querySelector("output").textContent = Number.isFinite(stack[0])
+      ? stack[0].toFixed(2)
+      : "无法计算，请检查数值和除数";
+  }
+  function guide() {
+    modal(
+      "如何使用本书",
+      `<div class="article"><p><strong>全貌速览</strong>　各章提要可单独阅读，点击小节名直接进入相应正文。</p><p><strong>系统阅读</strong>　向下滚动可连续阅读下一章，向上滚动可回看前一章。目录会自动跟随。可按需展开深读段落。</p><p><strong>深度探索</strong>　显示所有原理、特例和判断依据。可连续翻阅。回到总览后点「继续阅读」可回到上次位置。</p><p>点击上标编号查看原文出处。搜索覆盖章节、词典和深读。标记已读、收藏、笔记与清单仅记在此浏览器，浏览器限制可能导致记录丢失。</p><p>选择右上角的「···」下载 Markdown 原稿、导出私人记录，或打印含深读和资料的完整手册。打印使用计算器示例值。手册可离线阅读，原始资料需联网。</p></div>`,
+    );
+  }
+  function expand(el) {
+    const c = owner(el);
+    modal(
+      "继续研究 · " + c.title,
+      '<p class="small">复制下方提问，和这本书的 Markdown 源稿一起交给支持 Knowledge Mastery 的助手。可在发送前修改，此页面不会上传内容。</p><textarea id="request" aria-label="继续研究提问"></textarea><div class="between"><button data-do="md" class="link">下载原稿 ↓</button><button class="pill" id="copyRequest">复制提问</button></div>',
+    );
+    const t = $("request");
+    t.value = `用 $knowledge-mastery 修订《${book.title}》的「${c.title}」章（${c.id}）。先阅读原稿，围绕我想解决的具体问题补充最新原始资料、一个能改变判断的反例、可验证的操作或案例，更新必要的关联章节与引用，保留已有章节 ID，另存新版 HTML 和 Markdown。我的问题是……`;
+    $("copyRequest").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(t.value);
+        $("copyRequest").textContent = "已复制";
+      } catch {
+        t.select();
+        $("copyRequest").textContent = "请手动复制";
+      }
+    };
+  }
+  function printBook() {
+    $("printed").innerHTML =
+      `<h1>${esc(book.title)}</h1><p>${esc(book.subtitle)}</p><p>${esc(book.scope)}</p>` +
+      chapters
+        .map((c, i) => `<div class="entry"><b>${num(i)}　${esc(c.title)}</b><div>${c.summary}</div></div>`)
+        .join("") +
+      chapters
+        .map(
+          (c, i) =>
+            `<article class="article full"><h1>${num(i)}　${esc(c.title)}</h1><div class="lead">${c.summary}</div>${c.body}</article>`,
+        )
+        .join("") +
+      '<div class="catalog"><h1>术语词典</h1>' +
+      book.terms.map(term).join("") +
+      '</div><div class="catalog"><h1>参考资料</h1>' +
+      book.sources.map(source).join("") +
+      "</div>";
+    all("img", $("printed")).forEach((el) => (el.loading = "eager"));
+    all("[id]", $("printed")).forEach((el) => el.removeAttribute("id"));
+    all("[data-task]", $("printed")).forEach((el) => {
+      el.checked = prefs.tasks[el.dataset.task] ?? el.defaultChecked;
+    });
+  }
+  function menu(visible) {
+    $("more").hidden = !visible;
+    document.querySelector('[data-do="more"]').setAttribute("aria-expanded", String(visible));
+  }
+  const actions = {
+    sidebar: () =>
+      drawer(
+        innerWidth <= 980
+          ? !document.body.classList.contains("drawer")
+          : document.body.classList.contains("compact"),
+      ),
+    search,
+    density: (el) => {
+      $("content").classList.toggle("short", el.dataset.level === "short");
+      all('[data-do="density"]').forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
+      spy();
+    },
+    define: (el) => modal("术语释义", term(book.terms[Number(el.dataset.key)])),
+    zoom: (el) => {
+      const img = el.querySelector("img");
+
+      modal(
+        img.alt,
+        `<button class="link" data-do="oneToOne" aria-pressed="false">查看原始尺寸</button><div class="imageViewport"><img class="zoomed" src="${img.src}" alt="${esc(img.alt)}"></div>`,
+      );
+    },
+    oneToOne: (el) => {
+      const big = document.querySelector("#dialog .zoomed").classList.toggle("native");
+      el.setAttribute("aria-pressed", String(big));
+      el.textContent = big ? "适应窗口" : "查看原始尺寸";
+    },
+    compare: (el) => {
+      const table = $(el.dataset.table).querySelector("table");
+      const values = Array.from(table.tBodies[0].rows);
+      const heads = Array.from(table.rows[0].cells);
+      const list = (id, sel) =>
+        `<select id="${id}" aria-label="${id === "firstChoice" ? "第一项" : "第二项"}">${values.map((r, i) => `<option value="${i}" ${sel === i ? "selected" : ""}>${esc(r.cells[0].textContent)}</option>`).join("")}</select>`;
+      modal(
+        "并排比较 · " + heads[0].textContent,
+        `<div class="choices">${list("firstChoice", 0)}${list("secondChoice", 1)}</div><div id="comparison"></div>`,
+      );
+      const update = () => {
+        let [a, b] = [$("firstChoice").value, $("secondChoice").value];
+        $("comparison").innerHTML =
+          a === b
+            ? "请选择不同的两行。"
+            : heads
+                .slice(1)
+                .map(
+                  (h, i) =>
+                    `<h4>${esc(h.textContent)}</h4><div class="choices"><div>${values[a].cells[i + 1].innerHTML}</div><div>${values[b].cells[i + 1].innerHTML}</div></div>`,
+                )
+                .join("");
+      };
+      $("firstChoice").onchange = $("secondChoice").onchange = update;
+      update();
+    },
+    jump: (el) => {
+      const target = $(el.dataset.anchor);
+      if (target) target.scrollIntoView({ block: "start" });
+    },
+    fold: () => {
+      const state = !!document.querySelector("#outline details:not([open])");
+      all("#outline details").forEach((item) => (item.open = state));
+      foldLabel();
+    },
+    guide,
+    expand,
+    notes: exportNotes,
+    md: () => download("", book.manuscript),
+    print: () => window.print(),
+    begin: () => {
+      resumed = true;
+      go(chapterPath(prefs.last));
+    },
+    more: () => menu($("more").hidden),
+    theme: () => {
+      prefs.dark = !prefs.dark;
+      appearance();
+      keepPlace();
+      persist();
+    },
+    less: () => {
+      prefs.font--;
+      appearance();
+      keepPlace();
+      persist();
+    },
+    larger: () => {
+      prefs.font++;
+      appearance();
+      keepPlace();
+      persist();
+    },
+    bookmark: (el) => {
+      const id = owner(el).id;
+      prefs.saved[id] = !prefs.saved[id];
+      showMarks(ch(id));
+      navigation();
+      persist();
+      flash(prefs.saved[id] ? "已加入收藏" : "已取消收藏");
+    },
+    done: (el) => {
+      const id = owner(el).id;
+      prefs.done[id] = !prefs.done[id];
+      persist();
+      showMarks(ch(id));
+      navigation();
+      flash("已读 " + finished() + " / " + chapters.length + " 章");
+    },
+    note: (el) => edit(owner(el).id),
+    refs: (el) =>
+      modal(
+        "本章资料",
+        owner(el)
+          .refs.map((r) => source(src(r)))
+          .join(""),
+      ),
+    terms: (el) => {
+      const c = owner(el),
+        text = unhtml(c.body);
+      modal(
+        "本章术语",
+        book.terms
+          .filter((t) => t.chapter === c.id || text.includes(t.name))
+          .map(term)
+          .join("") || '<a href="#terms">查看术语词典 →</a>',
+      );
+    },
+    copy: async (el) => {
+      const code = el.parentElement.querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        flash("代码已复制");
+      } catch {
+        getSelection().selectAllChildren(code);
+        flash("已选中代码，请手动复制");
+      }
+    },
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("button,a");
+    if (!e.target.closest('#more,[data-do="more"]')) menu(false);
+    if (!el) return;
+    const d = el.dataset;
+    if (d.do) {
+      if (!["less", "larger", "more"].includes(d.do)) menu(false);
+      actions[d.do](el);
+      return;
+    }
+    if (d.mode) {
+      if (d.mode === "overview") go("#overview");
+      else {
+        resumed = true;
+        go(chapterPath(prefs.last, "", d.mode));
+      }
+    } else if (d.deep != null) go(chapterPath(owner(el).id, "depth" + d.deep, "deep"));
+    else if (d.reset != null) {
+      const box = el.closest(".calc");
+      all("input", box).forEach((t) => (t.value = t.defaultValue));
+      calculate(box);
+    } else if (d.edit) edit(d.edit);
+    else if (el.tagName === "A" && el.getAttribute("href")?.startsWith("#")) {
+      if (el.classList.contains("skip")) {
+        e.preventDefault();
+        $("content").focus();
+        return;
+      }
+      e.preventDefault();
+      dismiss();
+      if (innerWidth <= 980) drawer(false);
+      if (d.ref) modal("原始资料", source(src(d.ref)));
+      else go(el.hash);
+    }
+  });
+  document.addEventListener("change", (e) => {
+    const key = e.target.dataset.task;
+    if (key) {
+      prefs.tasks[key] = e.target.checked;
+      persist();
+    }
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.matches("[data-var]")) calculate(e.target.closest(".calc"));
+  });
+  $("shade").onclick = () => drawer(false);
+  $("dismiss").onclick = dismiss;
+  $("dialog").onclick = (e) => {
+    if (e.target === $("dialog")) {
+      const a = e.target.getBoundingClientRect();
+      if (e.clientX < a.left || e.clientX > a.right || e.clientY < a.top || e.clientY > a.bottom) dismiss();
+    }
+  };
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && (!$("dialog").open || !$("memo"))) {
+      e.preventDefault();
+      search();
+    }
+    if (e.key === "Escape") {
+      menu(false);
+      if (innerWidth <= 980) drawer(false);
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (lastWidth !== innerWidth) {
+      lastWidth = innerWidth;
+      keepPlace();
+    }
+    if (innerWidth > 980) {
+      $("shade").hidden = true;
+      document.body.classList.remove("drawer");
+    }
+  });
+  window.addEventListener("hashchange", draw);
+  window.addEventListener("scroll", remember, { passive: true });
+  window.addEventListener("beforeprint", () => {
+    printing = true;
+    printBook();
+  });
+  window.addEventListener("afterprint", () => {
+    $("printed").replaceChildren();
+    printing = false;
+  });
+  window.addEventListener("pagehide", persist);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  appearance();
+  const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+  resumed = reload && location.hash.split("/")[1] === prefs.last;
+  draw();
+})();
+</script>
+</body></html>

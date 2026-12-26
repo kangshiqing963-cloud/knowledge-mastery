@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="wheel" fill="var(--paper)"><circle r="36" stroke-width="4"/><circle r="25"/><circle r="7"/><path d="M0 -25V-7M0 7V25M-25 0H-7M7 0H25M-17 -17 -5 -5M5 5 17 17M-17 17 -5 5M5 -5 17 -17"/></g></defs>
+<path d="M15 204H424M15 217H424M27 205v21M408 205v21M20 217l14 -5M400 222l15 -10M85 43V217M339 44V217" stroke-dasharray="3 6" opacity=".65"/>
+<path d="M21 167 Q16 147 28 132L42 95 32 89Q67 77 118 62Q151 53 226 59Q266 61 315 103Q363 108 392 122L406 140V165L386 173H376Q365 114 327 131Q297 137 296 174H128Q126 129 84 129Q46 130 44 171Z" fill="var(--cover)" stroke-width="3"/>
+<path d="M58 98 126 69Q157 61 213 67Q251 69 296 104L92 104Z" fill="var(--paper)"/>
+<path d="M89 104 119 68 141 65 112 104ZM192 66H203L210 105H191Z" fill="currentColor"/>
+<path d="M113 105Q114 128 137 162H274L283 111M200 105V162M40 117H365M141 123h16m59 0h16M84 121V104M30 136l17-3 16-15M367 119l10 18 27 4M23 155h18m344 4h20"/>
+<use href="#wheel" x="85" y="166"/><use href="#wheel" x="339" y="166"/>
+<path d="M38 63V25H406V84M20 38H423M211 22V53" stroke-dasharray="4 5" opacity=".7"/><circle cx="201" cy="95" r="6" fill="var(--glint)"/><circle cx="259" cy="160" r="6" fill="var(--glint)"/></svg>

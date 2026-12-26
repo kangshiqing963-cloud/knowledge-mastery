@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 246" aria-hidden="true">
+ <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V6" stroke="currentColor" stroke-width="2"/></pattern></defs>
+ <g fill="none" stroke="currentColor" stroke-width="1.3" transform="translate(180 122)">
+ <circle r="104" stroke-dasharray="2 5"/><ellipse rx="158" ry="63" transform="rotate(-27)"/><ellipse rx="145" ry="42" transform="rotate(38)"/>
+ <circle r="69" fill="var(--paper)"/><circle r="69" fill="url(#hatch)"/><circle r="46" cx="-12" cy="-15" fill="currentColor"/>
+ <path d="M-135 83Q-59 112 98-6M-91-37Q-40 24 88 103" stroke-width="3" stroke="var(--paper)"/>
+ <circle r="14" cx="-95" cy="94" fill="var(--glint)" stroke="none"/><circle r="10" cx="118" cy="-88" fill="currentColor"/>
+ <circle r="5" cx="114" cy="36" fill="var(--paper)"/><circle r="9" cx="-112" cy="-88" fill="currentColor"/>
+ <path d="M-140 8h20m-10-10v20m227 60h20m-10-10v20"/>
+ </g>
+</svg>
