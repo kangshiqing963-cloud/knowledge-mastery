@@ -6,20 +6,27 @@
 
 AI 助手分篇调查原始资料，组织概念、人物、原理和真实应用。阅读器呈现紧凑的多级目录、可跳转的章节、资料与术语索引。读者得到一份离线单文件 HTML、一份可编辑 Markdown，也能把书拆回含独立图片的章节目录。
 
-![AI完全自学手册的三栏总览、目录与篇章索引](docs/ai-guide.png)
-
 ## 先读样书
 
-| 手册 | 试试这项操作 | 文件 |
-| --- | --- | --- |
-| **AI完全自学手册** · 10 篇 64 章 229 节 | 翻到第 36 章，读一次 MCP 会话。再打开第九篇的电商案例，调整退货单数看选品判断怎样变化。 | [下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/ai-guide.html) · [原稿](examples/ai-guide.md) |
-| **打工人的二手车购买避坑指南** · 10 篇 23 章 92 节 | 放大车身结构图。并排比较两种动力形式，重算三年持有支出，带着清单去看车。 | [下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/used-car.html) · [原稿](examples/used-car.md) |
-| Git 与 GitHub · 8 章 | 用咖啡馆菜单练习本地版本管理与协作。 | [下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/git-and-github.html) · [原稿](examples/git-and-github.md) |
-| 第一次在上海租房 · 6 章 | 对比预付月份与全年开销，核对入住和交还材料。 | [下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/renting-in-shanghai.html) · [原稿](examples/renting-in-shanghai.md) |
+下载 HTML 后，用浏览器打开即可离线阅读。想修改或续写，可以下载对应的 Markdown 原稿。
 
-在 GitHub 中下载原始 HTML 文件，用启用 JavaScript 的浏览器打开。浏览器只在你主动打开外部资料时访问原文。示例中的费用和业务数据属于教学演算，实际交易应按当地现行规则、合同与专业检测结果核实。涉及产品界面与版本的文档可从书内来源打开。仓库随附的插图由本项目绘制，未把第三方官方截图纳入 MIT 发行包。
+### AI完全自学手册
 
-![MCP 章节，含原始规范、技术架构和术语速查](docs/mcp.png)
+**10 篇 · 64 章 · 229 节**　[下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/ai-guide.html) · [查看 Markdown 原稿](examples/ai-guide.md)
+
+第 36 章逐步拆解一次 MCP 会话。翻到第 56 章的电商选品案例，调整退货单数，看看扣除退款和相关成本后，哪款商品剩下的钱更多。
+
+![AI完全自学手册的全书总览、目录与篇章索引](docs/ai-guide.png)
+
+### 打工人的二手车购买避坑指南
+
+**10 篇 · 23 章 · 92 节**　[下载 HTML](https://github.com/kangshiqing963-cloud/knowledge-mastery/releases/download/v0.3.0/used-car.html) · [查看 Markdown 原稿](examples/used-car.md)
+
+从 8 万元预算出发，放大车身结构图，比较两辆车三年的持有成本，再带着核验清单去看车。
+
+![打工人的二手车购买避坑指南的全书总览、目录与篇章索引](docs/used-car.png)
+
+示例中的费用和业务数据用于教学演算。实际交易请核对当地现行规则、合同与专业检测结果。书内附有原始资料链接，仓库插图均由本项目绘制。
 
 ## 选一种规模
 
@@ -38,8 +45,6 @@ AI 助手分篇调查原始资料，组织概念、人物、原理和真实应�
 > 用 $knowledge-mastery 给我做一本普通人的 AI 使用手册。从把一份杂乱的会议记录整理成行动清单开始，讲清模型、上下文、CLI、MCP、Skill 和 Agent 分别解决什么问题。用同一个案例比较选择，标出要人工复核的环节。
 
 > 用 $knowledge-mastery 帮第一次买二手车的我做一份杭州看车手册。预算 8 万，分开算买车当天和第一年要花的钱。核实本地要求，给我现场能用的核验清单。
-
-> 用 $knowledge-mastery 更新我附上的租房手册。把第一章改成合租两个人分摊费用，保留原案例，分别演算中途有人退租的情况。只更新受影响的章节，另存新版。
 
 ### 安装与移除
 
@@ -61,8 +66,6 @@ AI 助手分篇调查原始资料，组织概念、人物、原理和真实应�
 
 按 `⌘ K` 或 `Ctrl K` 搜索。读到一半可以收藏、写笔记、勾选清单。需要继续查证时，点章末的「让 AI 继续研究本章」，把生成的问题和原稿交回助手。由你决定发送哪些信息，离线页面不会自行调用模型。
 
-![上海租房手册，封面为街区地图，包含预算、签约、入住和退房](docs/renting-in-shanghai.png)
-
 ### 文件怎样保存
 
 **HTML** 适合阅读、打印成 PDF 或分享。网页包含完整书稿，分享前检查正文、注释和资料定位中是否有隐私信息。**Markdown** 适合修改、长期留存、管理版本或交给 AI 续写。只有 HTML 时，也可从右上角菜单下载原稿。
@@ -82,8 +85,8 @@ AI 助手分篇调查原始资料，组织概念、人物、原理和真实应�
 在仓库根目录运行以下命令。编译与还原只依赖 Python 标准库，均可离线执行。输入为符合上述稿件格式的 Markdown。
 
 ```sh
-python3 -B skills/knowledge-mastery/scripts/build.py examples/git-and-github.md --check
-python3 -B skills/knowledge-mastery/scripts/build.py examples/git-and-github.md -o dist/demo.html
+python3 -B skills/knowledge-mastery/scripts/build.py examples/used-car.md --check
+python3 -B skills/knowledge-mastery/scripts/build.py examples/used-car.md -o dist/demo.html
 python3 -B skills/knowledge-mastery/scripts/extract.py dist/demo.html dist/recovered.md
 ```
 
@@ -111,7 +114,7 @@ python3 -B skills/knowledge-mastery/scripts/build.py dist/ai-revised.md
 - 运行 `python3 -B verify.py` 检查编译、公式、资料标记、输出保护、章节拆分、图片与示例还原。
 - 要在自己的仓库启用 GitHub Actions，可将[测试工作流模板](docs/verify.yml)复制到 `.github/workflows/verify.yml`。启用后，每次推送和提交拉取请求都会在 Python 3.9 和 3.13 下执行离线测试。
 - 可选浏览器测试需要 Node.js、Chrome 和 `playwright-core`。在本地开发副本运行 `npm install --no-save --ignore-scripts --package-lock=false playwright-core@1.55.0`，再运行 `node tests/browser.cjs`。可用 `CHROME_BIN` 指定 Chrome 路径。
-- 修改阅读器、编译器或示例稿后，重新生成四份示例 HTML，并运行测试。欢迎提交能复现的问题、明确的资料勘误和带测试的改进。请剔除私有资料、个人阅读记录和本机路径。
+- 修改阅读器、编译器或示例稿后，重新生成两份示例 HTML，并运行测试。欢迎提交能复现的问题、明确的资料勘误和带测试的改进。请剔除私有资料、个人阅读记录和本机路径。
 
 ## 许可
 

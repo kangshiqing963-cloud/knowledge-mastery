@@ -90,11 +90,10 @@ async function testBook(browser, base, expected) {
   };
   await p.waitForSelector(".hero");
   assert.equal(await count(".entry"), expected);
-  const titles = { "ai-guide": "AI完全自学手册", "used-car": "打工人的二手车购买避坑指南" };
-  if (titles[base]) {
-    assert.equal(await p.innerText(".hero h1"), titles[base]);
-    assert.ok((await p.title()).startsWith(titles[base]));
-  }
+  const ai = base === "ai-guide";
+  const title = ai ? "AI完全自学手册" : "打工人的二手车购买避坑指南";
+  assert.equal(await p.innerText(".hero h1"), title);
+  assert.ok((await p.title()).startsWith(title));
   const slugs = await p.locator(".chapTitle").evaluateAll((links) => links.map((a) => a.hash.split("/")[1]));
   if (process.env.KM_SCREENSHOTS)
     await p.screenshot({ path: path.join(process.env.KM_SCREENSHOTS, base + ".png") });
@@ -142,44 +141,17 @@ async function testBook(browser, base, expected) {
   await p.reload();
   assert.ok(await first.isChecked());
   await click('a[href="#terms"]');
-  await p.fill(
-    "#filter",
-    base.startsWith("git") ? "Git" : base.startsWith("rent") ? "租" : base.startsWith("used") ? "车" : "AI",
-  );
+  await p.fill("#filter", ai ? "AI" : "车");
   assert.ok((await count("#list .term")) > 0);
   await click('a[href="#sources"]');
   await p.waitForSelector("#list .source");
   await p.keyboard.press("Control+k");
-  await p.fill(
-    "#query",
-    base.startsWith("git")
-      ? "菜单"
-      : base.startsWith("rent")
-        ? "押金"
-        : base.startsWith("used")
-          ? "车"
-          : "MCP",
-  );
+  await p.fill("#query", ai ? "MCP" : "车");
   assert.ok((await count(".match")) > 0);
   await click(".match");
   await p.waitForSelector(current);
   await mode("read");
-  if (base.startsWith("renting")) {
-    await p.goto(open + "#read/budget");
-    await expectChapter(p, "budget", "read");
-    const calc = p.locator(article("budget") + " .calc").first();
-    const prepay = calc.locator('[data-var="prepay"]');
-    const output = calc.locator("output");
-    assert.equal(await output.innerText(), "14800.00");
-    await prepay.fill("3200");
-    assert.equal(await output.innerText(), "8400.00");
-    await prepay.fill("-1");
-    assert.match(await output.innerText(), /非负/);
-    await calc.locator("[data-reset]").click();
-    assert.equal(await output.innerText(), "14800.00");
-  }
-  if (base.startsWith("ai-") || base.startsWith("used")) {
-    const ai = base.startsWith("ai-");
+  {
     const go = async (target) => {
       await p.goto(open + "#deep/" + target);
       await expectChapter(p, target, "deep");
@@ -193,11 +165,19 @@ async function testBook(browser, base, expected) {
     assert.ok(await count("#comparison h4"));
     await click("#dismiss");
     await go(ai ? "commerce" : "charging");
-    const input = p.locator(current + (ai ? ' [data-var="returns"]' : ' [data-var="share"]'));
+    const calc = p.locator(current + " .calc");
+    const input = calc.locator(ai ? '[data-var="returns"]' : '[data-var="share"]');
+    const output = calc.locator("output");
+    const initial = ai ? "1224.00" : "193.20";
+    assert.equal(await output.innerText(), initial);
     await input.fill("121");
-    assert.match(await p.innerText(current + " .calc output"), /不得超过/);
-    await input.fill(ai ? "15" : "70");
-    assert.equal(await p.innerText(current + " .calc output"), ai ? "1620.00" : "193.20");
+    assert.match(await output.innerText(), /不得超过/);
+    await input.fill(ai ? "15" : "50");
+    assert.equal(await output.innerText(), ai ? "1620.00" : "138.00");
+    await input.fill("-1");
+    assert.match(await output.innerText(), /非负/);
+    await calc.locator("[data-reset]").click();
+    assert.equal(await output.innerText(), initial);
     await click('a[href="#tools"]');
     await p.waitForSelector("#content .catalog");
     assert.ok((await count(".calc")) >= 5);
@@ -280,8 +260,6 @@ async function testBook(browser, base, expected) {
   try {
     await testBook(browser, "ai-guide", 64);
     await testBook(browser, "used-car", 23);
-    await testBook(browser, "git-and-github", 8);
-    await testBook(browser, "renting-in-shanghai", 6);
   } finally {
     await browser.close();
   }

@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from build import compile_book
-from project import assemble, audit, split, status
+from project import assemble, audit, order, split, status
 from markup import compile_chapter
 from test_book import SAMPLE
 
@@ -26,10 +26,11 @@ class ProjectTests(unittest.TestCase):
     def test_missing_draft_and_recovery(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "book"
-            split(ROOT / "examples" / "git-and-github.md", path)
-            first = path / "chapters" / "where.md"
+            split(ROOT / "examples" / "used-car.md", path)
+            first_id = order(path)[0]
+            first = path / "chapters" / (first_id + ".md")
             first.rename(path / "held.md")
-            self.assertIn("where", status(path)["missing"])
+            self.assertIn(first_id, status(path)["missing"])
             with self.assertRaises(FileNotFoundError):
                 assemble(path)
             (path / "held.md").rename(first)
@@ -46,13 +47,14 @@ class ProjectTests(unittest.TestCase):
     def test_reject_unlisted_order_mismatch_or_traversal(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)/"book"
-            split(ROOT / "examples" / "git-and-github.md", out)
-            for order in ["../bad", "where\nwhere"]:
-                (out/"order.txt").write_text(order, encoding="utf-8")
+            split(ROOT / "examples" / "used-car.md", out)
+            first, second = order(out)[:2]
+            for invalid in ["../bad", f"{first}\n{first}"]:
+                (out/"order.txt").write_text(invalid, encoding="utf-8")
                 with self.assertRaises(ValueError):
                     assemble(out)
-            (out/"order.txt").write_text("where", encoding="utf-8")
-            self.assertIn("sync.md", status(out)["unlisted"])
+            (out/"order.txt").write_text(first, encoding="utf-8")
+            self.assertIn(second + ".md", status(out)["unlisted"])
 
     def test_no_external_media_or_silent_unused_data(self):
         image = "![标题][km-pic]\n\n"
